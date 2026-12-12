@@ -67,20 +67,20 @@ public class TextTranslatorViewModel extends AndroidViewModel {
                 new TranslationRepository.RepositoryCallback() {
                     @Override
                     public void onStatus(String message) {
-                        statusMessage.setValue(message);
+                        statusMessage.postValue(message);
                     }
 
                     @Override
                     public void onTranslated(TranslationResult translationResult, long savedHistoryId) {
-                        loading.setValue(false);
+                        loading.postValue(false);
                         currentSavedHistoryId = savedHistoryId;
-                        result.setValue(translationResult);
+                        result.postValue(translationResult);
                     }
 
                     @Override
                     public void onError(TranslationError translationError) {
-                        loading.setValue(false);
-                        error.setValue(translationError);
+                        loading.postValue(false);
+                        error.postValue(translationError);
                     }
                 });
     }

@@ -64,6 +64,9 @@ android {
     viewBinding = true
     buildConfig = true
   }
+  androidResources {
+    noCompress += listOf("tflite", "lite", "fb", "bin")
+  }
   testOptions { unitTests { isIncludeAndroidResources = true } }
   dependenciesInfo {
     includeInApk = false

@@ -20,8 +20,11 @@ import java.util.Locale;
 
 /**
  * On-device translation engine powered by Google ML Kit Language Identification
- * and ML Kit Translation. Prefers offline execution whenever models are already
- * downloaded, and only downloads missing models when internet is available.
+ * and ML Kit Translation.
+ *
+ * <p>Uses lazy initialization for LanguageIdentifier so native libraries are only loaded
+ * when Auto-Detect is used, prefers offline execution whenever models are already
+ * downloaded, and guards async callbacks against premature release.
  */
 public class MlKitTranslationEngine implements TranslationEngine {
 
@@ -30,12 +33,19 @@ public class MlKitTranslationEngine implements TranslationEngine {
     public static final String ENGINE_DOWNLOADED = "ML Kit On-Device";
 
     private final Context appContext;
-    private final LanguageIdentifier languageIdentifier;
+    private LanguageIdentifier languageIdentifier;
     private Translator activeTranslator;
+    private boolean released = false;
 
     public MlKitTranslationEngine(Context context) {
         this.appContext = context.getApplicationContext();
-        this.languageIdentifier = LanguageIdentification.getClient();
+    }
+
+    private LanguageIdentifier getOrCreateLanguageIdentifier() {
+        if (languageIdentifier == null) {
+            languageIdentifier = LanguageIdentification.getClient();
+        }
+        return languageIdentifier;
     }
 
     @Override
@@ -50,6 +60,9 @@ public class MlKitTranslationEngine implements TranslationEngine {
             String targetCode,
             boolean allowModelDownload,
             TranslationCallback callback) {
+        if (released) {
+            return;
+        }
         if (text == null || text.trim().isEmpty()) {
             callback.onError(new TranslationError(
                     TranslationError.Type.EMPTY_INPUT,
@@ -67,8 +80,11 @@ public class MlKitTranslationEngine implements TranslationEngine {
 
         if (LanguageRegistry.AUTO_CODE.equals(sourceCode)) {
             callback.onStatusUpdate("Detecting source language…");
-            languageIdentifier.identifyLanguage(trimmed)
+            getOrCreateLanguageIdentifier().identifyLanguage(trimmed)
                     .addOnSuccessListener(identifiedTag -> {
+                        if (released) {
+                            return;
+                        }
                         if (identifiedTag == null || "und".equalsIgnoreCase(identifiedTag)) {
                             callback.onError(new TranslationError(
                                     TranslationError.Type.LANGUAGE_DETECTION_FAILED,
@@ -76,13 +92,19 @@ public class MlKitTranslationEngine implements TranslationEngine {
                             return;
                         }
                         String normalized = normalizeLanguageTag(identifiedTag);
-                        proceedWithResolvedSource(trimmed, normalized, targetCode, true, allowModelDownload, callback);
+                        proceedWithResolvedSource(
+                                trimmed, normalized, targetCode, true, allowModelDownload, callback);
                     })
-                    .addOnFailureListener(e -> callback.onError(new TranslationError(
-                            TranslationError.Type.LANGUAGE_DETECTION_FAILED,
-                            "Language detection failed: " + safeMessage(e))));
+                    .addOnFailureListener(e -> {
+                        if (!released) {
+                            callback.onError(new TranslationError(
+                                    TranslationError.Type.LANGUAGE_DETECTION_FAILED,
+                                    "Language detection failed: " + safeMessage(e)));
+                        }
+                    });
         } else {
-            proceedWithResolvedSource(trimmed, sourceCode, targetCode, false, allowModelDownload, callback);
+            proceedWithResolvedSource(
+                    trimmed, sourceCode, targetCode, false, allowModelDownload, callback);
         }
     }
 
@@ -93,6 +115,9 @@ public class MlKitTranslationEngine implements TranslationEngine {
             boolean autoDetected,
             boolean allowModelDownload,
             TranslationCallback callback) {
+        if (released) {
+            return;
+        }
         String mlSource = TranslateLanguage.fromLanguageTag(sourceCode);
         String mlTarget = TranslateLanguage.fromLanguageTag(targetCode);
 
@@ -125,6 +150,9 @@ public class MlKitTranslationEngine implements TranslationEngine {
                         modelManager.isModelDownloaded(sourceModel),
                         modelManager.isModelDownloaded(targetModel))
                 .addOnSuccessListener(results -> {
+                    if (released) {
+                        return;
+                    }
                     boolean sourceReady = isTrue(results, 0);
                     boolean targetReady = isTrue(results, 1);
                     boolean bothOfflineReady = sourceReady && targetReady;
@@ -153,9 +181,13 @@ public class MlKitTranslationEngine implements TranslationEngine {
                             bothOfflineReady,
                             callback);
                 })
-                .addOnFailureListener(e -> callback.onError(new TranslationError(
-                        TranslationError.Type.TRANSLATION_FAILED,
-                        "Unable to check model availability: " + safeMessage(e))));
+                .addOnFailureListener(e -> {
+                    if (!released) {
+                        callback.onError(new TranslationError(
+                                TranslationError.Type.TRANSLATION_FAILED,
+                                "Unable to check model availability: " + safeMessage(e)));
+                    }
+                });
     }
 
     private void runTranslator(
@@ -167,53 +199,77 @@ public class MlKitTranslationEngine implements TranslationEngine {
             boolean autoDetected,
             boolean bothOfflineReady,
             TranslationCallback callback) {
+        if (released) {
+            return;
+        }
         closeActiveTranslator();
 
         TranslatorOptions options = new TranslatorOptions.Builder()
                 .setSourceLanguage(mlSource)
                 .setTargetLanguage(mlTarget)
                 .build();
-        activeTranslator = Translation.getClient(options);
+        final Translator translator = Translation.getClient(options);
+        activeTranslator = translator;
 
         if (bothOfflineReady) {
             callback.onStatusUpdate("Translating offline…");
-            activeTranslator.translate(text)
-                    .addOnSuccessListener(translated -> callback.onSuccess(new TranslationResult(
-                            text,
-                            translated,
-                            sourceCode,
-                            targetCode,
-                            autoDetected,
-                            ENGINE_OFFLINE)))
-                    .addOnFailureListener(e -> callback.onError(new TranslationError(
-                            TranslationError.Type.TRANSLATION_FAILED,
-                            "Translation failed: " + safeMessage(e))));
-            return;
-        }
-
-        callback.onStatusUpdate("Downloading required language model…");
-        DownloadConditions conditions = new DownloadConditions.Builder().build();
-        activeTranslator.downloadModelIfNeeded(conditions)
-                .addOnSuccessListener(unused -> {
-                    if (activeTranslator == null) {
-                        return;
-                    }
-                    callback.onStatusUpdate("Translating…");
-                    activeTranslator.translate(text)
-                            .addOnSuccessListener(translated -> callback.onSuccess(new TranslationResult(
+            translator.translate(text)
+                    .addOnSuccessListener(translated -> {
+                        if (!released && activeTranslator == translator) {
+                            callback.onSuccess(new TranslationResult(
                                     text,
                                     translated,
                                     sourceCode,
                                     targetCode,
                                     autoDetected,
-                                    ENGINE_DOWNLOADED)))
-                            .addOnFailureListener(e -> callback.onError(new TranslationError(
+                                    ENGINE_OFFLINE));
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                        if (!released && activeTranslator == translator) {
+                            callback.onError(new TranslationError(
                                     TranslationError.Type.TRANSLATION_FAILED,
-                                    "Translation failed: " + safeMessage(e))));
+                                    "Translation failed: " + safeMessage(e)));
+                        }
+                    });
+            return;
+        }
+
+        callback.onStatusUpdate("Downloading required language model…");
+        DownloadConditions conditions = new DownloadConditions.Builder().build();
+        translator.downloadModelIfNeeded(conditions)
+                .addOnSuccessListener(unused -> {
+                    if (released || activeTranslator != translator) {
+                        return;
+                    }
+                    callback.onStatusUpdate("Translating…");
+                    translator.translate(text)
+                            .addOnSuccessListener(translated -> {
+                                if (!released && activeTranslator == translator) {
+                                    callback.onSuccess(new TranslationResult(
+                                            text,
+                                            translated,
+                                            sourceCode,
+                                            targetCode,
+                                            autoDetected,
+                                            ENGINE_DOWNLOADED));
+                                }
+                            })
+                            .addOnFailureListener(e -> {
+                                if (!released && activeTranslator == translator) {
+                                    callback.onError(new TranslationError(
+                                            TranslationError.Type.TRANSLATION_FAILED,
+                                            "Translation failed: " + safeMessage(e)));
+                                }
+                            });
                 })
-                .addOnFailureListener(e -> callback.onError(new TranslationError(
-                        TranslationError.Type.MODEL_DOWNLOAD_FAILED,
-                        "Language model download failed. Check your connection and try again.")));
+                .addOnFailureListener(e -> {
+                    if (!released && activeTranslator == translator) {
+                        callback.onError(new TranslationError(
+                                TranslationError.Type.MODEL_DOWNLOAD_FAILED,
+                                "Language model download failed. Check your connection and try again."));
+                    }
+                });
     }
 
     private String normalizeLanguageTag(String tag) {
@@ -242,7 +298,11 @@ public class MlKitTranslationEngine implements TranslationEngine {
 
     @Override
     public void release() {
+        released = true;
         closeActiveTranslator();
-        languageIdentifier.close();
+        if (languageIdentifier != null) {
+            languageIdentifier.close();
+            languageIdentifier = null;
+        }
     }
 }
