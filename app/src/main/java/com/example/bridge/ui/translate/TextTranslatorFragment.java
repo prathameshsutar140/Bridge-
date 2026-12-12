@@ -14,6 +14,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -21,6 +22,7 @@ import androidx.navigation.Navigation;
 import com.example.R;
 import com.example.bridge.data.model.LanguageItem;
 import com.example.bridge.data.registry.LanguageRegistry;
+import com.example.bridge.data.repository.ModelManagerRepository;
 import com.example.bridge.speech.TtsHelper;
 import com.example.bridge.translator.MlKitTranslationEngine;
 import com.example.bridge.translator.TranslationResult;
@@ -37,6 +39,7 @@ public class TextTranslatorFragment extends Fragment {
     private FragmentTextTranslatorBinding binding;
     private BridgeViewModel sharedViewModel;
     private TextTranslatorViewModel translatorViewModel;
+    private ModelManagerRepository modelManagerRepository;
     private TtsHelper ttsHelper;
 
     @Nullable
@@ -55,12 +58,19 @@ public class TextTranslatorFragment extends Fragment {
 
         sharedViewModel = new ViewModelProvider(requireActivity()).get(BridgeViewModel.class);
         translatorViewModel = new ViewModelProvider(this).get(TextTranslatorViewModel.class);
+        modelManagerRepository = new ModelManagerRepository(requireContext());
         ttsHelper = new TtsHelper(requireContext());
 
         setupLanguagePickerListener();
         observeViewModels();
         setupListeners();
         updateCharacterCounter(0);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshPairOfflineBadge();
     }
 
     private void setupLanguagePickerListener() {
@@ -85,11 +95,13 @@ public class TextTranslatorFragment extends Fragment {
         sharedViewModel.getSourceLanguageCode().observe(getViewLifecycleOwner(), code -> {
             LanguageItem item = LanguageRegistry.getByCode(code);
             binding.tvTranslateSourceName.setText(item.getEnglishName());
+            refreshPairOfflineBadge();
         });
 
         sharedViewModel.getTargetLanguageCode().observe(getViewLifecycleOwner(), code -> {
             LanguageItem item = LanguageRegistry.getByCode(code);
             binding.tvTranslateTargetName.setText(item.getEnglishName());
+            refreshPairOfflineBadge();
         });
 
         translatorViewModel.getLoading().observe(getViewLifecycleOwner(), isLoading -> {
@@ -241,6 +253,29 @@ public class TextTranslatorFragment extends Fragment {
             Toast.makeText(requireContext(),
                     isFav ? R.string.text_favorited : R.string.text_unfavorited,
                     Toast.LENGTH_SHORT).show();
+        });
+
+        binding.tvTranslateOfflineBadge.setOnClickListener(v ->
+                Navigation.findNavController(requireView()).navigate(R.id.languagePacksFragment));
+    }
+
+    private void refreshPairOfflineBadge() {
+        if (binding == null || sharedViewModel == null || modelManagerRepository == null) {
+            return;
+        }
+        String src = sharedViewModel.getSourceLanguage().getCode();
+        String tgt = sharedViewModel.getTargetLanguage().getCode();
+        modelManagerRepository.checkPairOfflineReady(src, tgt, (offlineReady, supportedPair, detailLabel) -> {
+            if (binding == null || !isAdded()) {
+                return;
+            }
+            binding.tvTranslateOfflineBadge.setText(
+                    getString(R.string.pair_offline_tap_to_manage, detailLabel));
+            int colorRes = offlineReady
+                    ? R.color.bridge_success
+                    : (supportedPair ? R.color.bridge_warning : R.color.bridge_error);
+            binding.tvTranslateOfflineBadge.setTextColor(
+                    ContextCompat.getColor(requireContext(), colorRes));
         });
     }
 

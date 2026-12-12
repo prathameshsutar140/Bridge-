@@ -21,6 +21,7 @@ public class BridgePreferences {
     private static final String KEY_TARGET_LANG = "target_language_code";
     private static final String KEY_FONT_SCALE = "accessibility_font_scale";
     private static final String KEY_SAVE_HISTORY = "save_history_enabled";
+    private static final String KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads";
 
     public static final int THEME_SYSTEM = 0;
     public static final int THEME_DARK = 1;
@@ -127,5 +128,13 @@ public class BridgePreferences {
 
     public void setSaveHistoryEnabled(boolean enabled) {
         prefs.edit().putBoolean(KEY_SAVE_HISTORY, enabled).apply();
+    }
+
+    public boolean isWifiOnlyDownloads() {
+        return prefs.getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true);
+    }
+
+    public void setWifiOnlyDownloads(boolean wifiOnly) {
+        prefs.edit().putBoolean(KEY_WIFI_ONLY_DOWNLOADS, wifiOnly).apply();
     }
 }

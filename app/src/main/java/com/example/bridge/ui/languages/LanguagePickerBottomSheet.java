@@ -12,16 +12,20 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.R;
+import com.example.bridge.data.local.LanguagePackEntity;
 import com.example.bridge.data.model.LanguageItem;
 import com.example.bridge.data.registry.LanguageRegistry;
+import com.example.bridge.data.repository.ModelManagerRepository;
 import com.example.databinding.BottomSheetLanguagePickerBinding;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Reusable bottom sheet for searching and choosing a source or target language.
- * Returns the selected language code via the Fragment Result API.
+ * Displays live offline pack download statuses and returns the selection via Fragment Result API.
  */
 public class LanguagePickerBottomSheet extends BottomSheetDialogFragment {
 
@@ -79,6 +83,19 @@ public class LanguagePickerBottomSheet extends BottomSheetDialogFragment {
         binding.rvLanguages.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvLanguages.setAdapter(adapter);
         updateList("");
+
+        ModelManagerRepository modelRepository = new ModelManagerRepository(requireContext());
+        modelRepository.getAllPacks().observe(getViewLifecycleOwner(), packs -> {
+            if (packs == null) {
+                return;
+            }
+            Map<String, String> statusMap = new HashMap<>();
+            for (LanguagePackEntity pack : packs) {
+                statusMap.put(pack.getLanguageCode(), pack.getDownloadStatus());
+            }
+            adapter.updatePackStatuses(statusMap);
+        });
+        modelRepository.refreshModelStatuses();
 
         binding.etLanguageSearch.addTextChangedListener(new TextWatcher() {
             @Override

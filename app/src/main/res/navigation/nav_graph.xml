@@ -71,13 +71,8 @@
 
     <fragment
         android:id="@+id/languagePacksFragment"
-        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
-        android:label="@string/tool_offline_title">
-        <argument
-            android:name="featureKey"
-            android:defaultValue="packs"
-            app:argType="string" />
-    </fragment>
+        android:name="com.example.bridge.ui.packs.LanguagePacksFragment"
+        android:label="@string/tool_offline_title" />
 
     <fragment
         android:id="@+id/settingsFragment"

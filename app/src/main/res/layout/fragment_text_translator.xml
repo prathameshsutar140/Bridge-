@@ -149,6 +149,26 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <TextView
+                android:id="@+id/tvTranslateOfflineBadge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_pill_surface"
+                android:clickable="true"
+                android:drawablePadding="8dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="@string/pair_offline_checking"
+                android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                android:textColor="?attr/bridgeTextSecondary"
+                android:textSize="12sp"
+                app:drawableStartCompat="@drawable/ic_offline_pack"
+                app:drawableTint="?attr/bridgeAccentCyan" />
+
             <!-- Input Card -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.BRIDGE.Card"

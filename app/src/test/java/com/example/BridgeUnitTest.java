@@ -5,6 +5,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import com.example.bridge.data.local.BridgeDatabase;
+import com.example.bridge.data.local.LanguagePackEntity;
 import com.example.bridge.data.local.TranslationHistoryEntity;
 import com.example.bridge.data.model.LanguageItem;
 import com.example.bridge.data.registry.LanguageRegistry;
@@ -18,7 +20,7 @@ import java.util.List;
 
 /**
  * Unit tests for BRIDGE LanguageRegistry, capability metadata, Translation models,
- * and Room TranslationHistoryEntity state.
+ * Room entities, and database migration metadata.
  */
 public class BridgeUnitTest {
 
@@ -117,5 +119,33 @@ public class BridgeUnitTest {
         assertTrue(entity.isFavorite());
         assertEquals("सुप्रभात", entity.getTranslatedText());
         assertEquals(now, entity.getCreatedAt());
+    }
+
+    @Test
+    public void languagePackEntityTracksDownloadStateTransitions() {
+        long timestamp = 1700000005000L;
+        LanguagePackEntity pack = new LanguagePackEntity(
+                "hi", "Hindi", LanguagePackEntity.STATUS_NOT_DOWNLOADED, timestamp);
+
+        assertEquals("hi", pack.getLanguageCode());
+        assertEquals("Hindi", pack.getLanguageName());
+        assertEquals(timestamp, pack.getLastUpdated());
+        assertFalse(pack.isDownloaded());
+
+        pack.setDownloadStatus(LanguagePackEntity.STATUS_DOWNLOADING);
+        assertFalse(pack.isDownloaded());
+
+        pack.setDownloadStatus(LanguagePackEntity.STATUS_FAILED);
+        assertFalse(pack.isDownloaded());
+
+        pack.setDownloadStatus(LanguagePackEntity.STATUS_DOWNLOADED);
+        assertTrue(pack.isDownloaded());
+    }
+
+    @Test
+    public void databaseMigrationOneToTwoTargetsCorrectVersions() {
+        assertNotNull(BridgeDatabase.MIGRATION_1_2);
+        assertEquals(1, BridgeDatabase.MIGRATION_1_2.startVersion);
+        assertEquals(2, BridgeDatabase.MIGRATION_1_2.endVersion);
     }
 }

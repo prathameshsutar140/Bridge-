@@ -34,7 +34,7 @@
     <string name="badge_tts">TTS</string>
     <string name="badge_ocr">OCR</string>
     <string name="model_status_ready">On-device Ready</string>
-    <string name="model_status_not_downloaded">Download Required (Phase 3)</string>
+    <string name="model_status_not_downloaded">Download in Language Packs</string>
     <string name="model_status_auto">Smart Detection</string>
 
     <!-- Home Dashboard -->
@@ -57,7 +57,7 @@
     <string name="mode_camera_desc">Point camera or pick photo for OCR</string>
     <string name="home_recent_section">Recent Activity</string>
     <string name="home_recent_empty_title">No translations yet</string>
-    <string name="home_recent_empty_desc">Your recent text, voice, and camera translations will appear here once Phase 2 translation is connected.</string>
+    <string name="home_recent_empty_desc">Your recent text, voice, and camera translations will appear here automatically.</string>
     <string name="home_quick_tools">Tools &amp; Workspace</string>
     <string name="tool_history_title">History</string>
     <string name="tool_favorites_title">Favorites</string>
@@ -151,6 +151,33 @@
     <string name="settings_history_section">Data &amp; History</string>
     <string name="settings_save_history_title">Save Translation History</string>
     <string name="settings_save_history_desc">Store translated text locally on this device</string>
+
+    <!-- Phase 3: Offline Language Packs -->
+    <string name="packs_title">Offline Language Packs</string>
+    <string name="packs_installed_count_format">%1$d / %2$d Installed on Device</string>
+    <string name="packs_wifi_recommended">Wi-Fi recommended (~30 MB per language pack)</string>
+    <string name="packs_wifi_only_label">Download on Wi-Fi only</string>
+    <string name="packs_net_wifi">Wi-Fi Connected • Ready for downloads</string>
+    <string name="packs_net_cellular">Mobile Data • Wi-Fi recommended</string>
+    <string name="packs_net_offline">Offline • Installed packs still translate</string>
+    <string name="packs_filter_all">All</string>
+    <string name="packs_filter_downloaded">Installed</string>
+    <string name="packs_filter_available">Not Installed</string>
+    <string name="packs_search_hint">Search language packs…</string>
+    <string name="packs_status_downloaded">Installed • Offline Ready</string>
+    <string name="packs_status_downloading">Downloading model…</string>
+    <string name="packs_status_not_downloaded">Not Downloaded</string>
+    <string name="packs_status_failed">Download Interrupted • Retry</string>
+    <string name="packs_status_unsupported">Unavailable for Offline ML Kit</string>
+    <string name="packs_delete_confirm_title">Remove %1$s Pack?</string>
+    <string name="packs_delete_confirm_msg">Offline translation for %1$s will stop working until you download it again.</string>
+    <string name="packs_delete_confirm_btn">Remove</string>
+    <string name="packs_empty_filter">No language packs match your filter.</string>
+    <string name="cd_download_pack">Download offline language pack</string>
+    <string name="cd_delete_pack">Remove offline language pack</string>
+    <string name="cd_refresh_packs">Refresh installed language packs</string>
+    <string name="pair_offline_checking">Checking offline pack readiness…</string>
+    <string name="pair_offline_tap_to_manage">%1$s • Manage Packs</string>
 
     <!-- Accessibility Content Descriptions -->
     <string name="cd_back">Navigate back</string>

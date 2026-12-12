@@ -18,6 +18,7 @@ import com.example.R;
 import com.example.bridge.data.local.TranslationHistoryEntity;
 import com.example.bridge.data.model.LanguageItem;
 import com.example.bridge.data.registry.LanguageRegistry;
+import com.example.bridge.data.repository.ModelManagerRepository;
 import com.example.bridge.ui.common.BridgeViewModel;
 import com.example.bridge.ui.history.HistoryViewModel;
 import com.example.bridge.ui.languages.LanguagePickerBottomSheet;
@@ -31,6 +32,7 @@ public class HomeFragment extends Fragment {
 
     private FragmentHomeBinding binding;
     private BridgeViewModel viewModel;
+    private ModelManagerRepository modelManagerRepository;
 
     @Nullable
     @Override
@@ -46,6 +48,7 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(BridgeViewModel.class);
+        modelManagerRepository = new ModelManagerRepository(requireContext());
 
         setupLanguagePickerListener();
         observeState();
@@ -58,6 +61,7 @@ public class HomeFragment extends Fragment {
         if (viewModel != null) {
             viewModel.refreshConnectivity();
         }
+        refreshPairOfflineStatus();
     }
 
     private void setupLanguagePickerListener() {
@@ -83,12 +87,14 @@ public class HomeFragment extends Fragment {
             LanguageItem item = LanguageRegistry.getByCode(code);
             binding.tvHomeSourceLang.setText(item.getEnglishName());
             binding.tvHomeSourceNative.setText(item.getNativeName());
+            refreshPairOfflineStatus();
         });
 
         viewModel.getTargetLanguageCode().observe(getViewLifecycleOwner(), code -> {
             LanguageItem item = LanguageRegistry.getByCode(code);
             binding.tvHomeTargetLang.setText(item.getEnglishName());
             binding.tvHomeTargetNative.setText(item.getNativeName());
+            refreshPairOfflineStatus();
         });
 
         viewModel.getOnlineStatus().observe(getViewLifecycleOwner(), isOnline -> {
@@ -163,6 +169,29 @@ public class HomeFragment extends Fragment {
 
         binding.cardRecentTranslations.setOnClickListener(v ->
                 navController.navigate(R.id.historyFragment));
+
+        binding.tvHomePairOfflineStatus.setOnClickListener(v ->
+                navController.navigate(R.id.languagePacksFragment));
+    }
+
+    private void refreshPairOfflineStatus() {
+        if (binding == null || viewModel == null || modelManagerRepository == null) {
+            return;
+        }
+        String src = viewModel.getSourceLanguage().getCode();
+        String tgt = viewModel.getTargetLanguage().getCode();
+        modelManagerRepository.checkPairOfflineReady(src, tgt, (offlineReady, supportedPair, detailLabel) -> {
+            if (binding == null || !isAdded()) {
+                return;
+            }
+            binding.tvHomePairOfflineStatus.setText(
+                    getString(R.string.pair_offline_tap_to_manage, detailLabel));
+            int colorRes = offlineReady
+                    ? R.color.bridge_success
+                    : (supportedPair ? R.color.bridge_warning : R.color.bridge_error);
+            binding.tvHomePairOfflineStatus.setTextColor(
+                    ContextCompat.getColor(requireContext(), colorRes));
+        });
     }
 
     @Override
