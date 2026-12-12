@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="bridgeBackground" format="color" />
+    <attr name="bridgeSurface" format="color" />
+    <attr name="bridgeSurfaceElevated" format="color" />
+    <attr name="bridgeBorder" format="color" />
+    <attr name="bridgeTextPrimary" format="color" />
+    <attr name="bridgeTextSecondary" format="color" />
+    <attr name="bridgeAccentCyan" format="color" />
+    <attr name="bridgeAccentViolet" format="color" />
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Theme Palette (#080D18 Deep Navy) -->
+    <color name="bridge_bg">#080D18</color>
+    <color name="bridge_surface">#10182B</color>
+    <color name="bridge_surface_elevated">#16213A</color>
+    <color name="bridge_border">#233254</color>
+    <color name="bridge_text_primary">#F8FAFC</color>
+    <color name="bridge_text_secondary">#94A3B8</color>
+    <color name="bridge_text_on_accent">#05101A</color>
+    <color name="bridge_cyan_dark">#00D5FF</color>
+</resources>

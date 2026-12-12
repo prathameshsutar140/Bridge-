@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.bridge.ui.splash.SplashFragment"
+        android:label="@string/app_name" />
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.example.bridge.ui.onboarding.OnboardingFragment"
+        android:label="@string/app_name" />
+
+    <fragment
+        android:id="@+id/languageSetupFragment"
+        android:name="com.example.bridge.ui.setup.LanguageSetupFragment"
+        android:label="@string/setup_title" />
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.bridge.ui.home.HomeFragment"
+        android:label="@string/nav_home" />
+
+    <fragment
+        android:id="@+id/textTranslatorFragment"
+        android:name="com.example.bridge.ui.translate.TextTranslatorFragment"
+        android:label="@string/mode_text_title" />
+
+    <fragment
+        android:id="@+id/conversationTranslatorFragment"
+        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
+        android:label="@string/mode_conversation_title">
+        <argument
+            android:name="featureKey"
+            android:defaultValue="conversation"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/voiceTranslatorFragment"
+        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
+        android:label="@string/mode_voice_title">
+        <argument
+            android:name="featureKey"
+            android:defaultValue="voice"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cameraTranslatorFragment"
+        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
+        android:label="@string/mode_camera_title">
+        <argument
+            android:name="featureKey"
+            android:defaultValue="camera"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.example.bridge.ui.history.HistoryFragment"
+        android:label="@string/tool_history_title" />
+
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.example.bridge.ui.favorites.FavoritesFragment"
+        android:label="@string/tool_favorites_title" />
+
+    <fragment
+        android:id="@+id/languagePacksFragment"
+        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
+        android:label="@string/tool_offline_title">
+        <argument
+            android:name="featureKey"
+            android:defaultValue="packs"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.bridge.ui.settings.SettingsFragment"
+        android:label="@string/settings_title" />
+
+    <fragment
+        android:id="@+id/infoFragment"
+        android:name="com.example.bridge.ui.settings.InfoFragment"
+        android:label="@string/settings_about_title">
+        <argument
+            android:name="infoType"
+            android:defaultValue="about"
+            app:argType="string" />
+    </fragment>
+
+</navigation>

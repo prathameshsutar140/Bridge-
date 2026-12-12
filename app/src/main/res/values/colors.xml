@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core BRIDGE Brand Accents -->
+    <color name="bridge_cyan">#00D5FF</color>
+    <color name="bridge_cyan_dark">#0099CC</color>
+    <color name="bridge_cyan_soft">#1A00D5FF</color>
+    <color name="bridge_violet">#7765FF</color>
+    <color name="bridge_violet_dark">#5746DB</color>
+    <color name="bridge_violet_soft">#1A7765FF</color>
+
+    <!-- Light Theme Palette -->
+    <color name="bridge_bg">#F5F8FC</color>
+    <color name="bridge_surface">#FFFFFF</color>
+    <color name="bridge_surface_elevated">#EDF3FA</color>
+    <color name="bridge_border">#DCE5F2</color>
+    <color name="bridge_text_primary">#0B1324</color>
+    <color name="bridge_text_secondary">#475569</color>
+    <color name="bridge_text_on_accent">#04131E</color>
+
+    <!-- Semantic Status Colors -->
+    <color name="bridge_success">#10B981</color>
+    <color name="bridge_success_soft">#1A10B981</color>
+    <color name="bridge_warning">#F59E0B</color>
+    <color name="bridge_warning_soft">#1AF59E0B</color>
+    <color name="bridge_error">#EF4444</color>
+
+    <!-- Explicit Night Reference Colors -->
+    <color name="bridge_navy_deep">#080D18</color>
+    <color name="bridge_navy_surface">#10192D</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

@@ -1,0 +1,163 @@
+<resources>
+    <string name="app_name">BRIDGE</string>
+    <string name="brand_full_name">Break Language Barriers</string>
+    <string name="brand_tagline">Connect Humanity.</string>
+    <string name="brand_mission">Communicate naturally across 20+ languages with text, voice, camera, and offline translation.</string>
+
+    <!-- Splash -->
+    <string name="splash_initializing">Preparing language bridge…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_title_1">Break Every Language Barrier</string>
+    <string name="onboarding_desc_1">Translate text, live conversations, speech, and camera signs seamlessly across 20 foundational languages.</string>
+    <string name="onboarding_title_2">Built for Offline Reliability</string>
+    <string name="onboarding_desc_2">Download compact on-device language packs so core translation keeps working even without mobile data.</string>
+    <string name="onboarding_title_3">Private, Accessible, &amp; Clear</string>
+    <string name="onboarding_desc_3">No automatic audio recording storage, optional cloud AI assistance, and TalkBack-friendly controls.</string>
+
+    <!-- Language Setup & Picker -->
+    <string name="setup_title">Choose Your Languages</string>
+    <string name="setup_subtitle">Select your primary source and target languages. You can change or swap them anytime.</string>
+    <string name="setup_source_label">I speak / Source</string>
+    <string name="setup_target_label">Translate to / Target</string>
+    <string name="setup_continue">Continue to BRIDGE</string>
+    <string name="picker_title_source">Select Source Language</string>
+    <string name="picker_title_target">Select Target Language</string>
+    <string name="picker_search_hint">Search English or native name…</string>
+    <string name="picker_empty">No matching languages found.</string>
+    <string name="language_auto_detect">Auto-Detect</string>
+    <string name="language_auto_detect_native">Automatic identification</string>
+    <string name="badge_speech">Speech</string>
+    <string name="badge_tts">TTS</string>
+    <string name="badge_ocr">OCR</string>
+    <string name="model_status_ready">On-device Ready</string>
+    <string name="model_status_not_downloaded">Download Required (Phase 3)</string>
+    <string name="model_status_auto">Smart Detection</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_hero_badge">MULTILINGUAL HUB</string>
+    <string name="home_hero_title">Ready to connect across borders</string>
+    <string name="home_status_online">Online • Full Cloud &amp; Local Ready</string>
+    <string name="home_status_offline">Offline Mode • Local Models Only</string>
+    <string name="home_language_pair_title">Active Language Pair</string>
+    <string name="home_from_label">From</string>
+    <string name="home_to_label">To</string>
+    <string name="home_swap_desc">Swap source and target languages</string>
+    <string name="home_modes_section">Translation Modes</string>
+    <string name="mode_text_title">Text Translator</string>
+    <string name="mode_text_desc">Type or paste text with instant detection</string>
+    <string name="mode_conversation_title">Live Conversation</string>
+    <string name="mode_conversation_desc">Dual-speaker split chat with speech playback</string>
+    <string name="mode_voice_title">Voice Translator</string>
+    <string name="mode_voice_desc">Speak naturally with live transcription</string>
+    <string name="mode_camera_title">Camera &amp; Photo</string>
+    <string name="mode_camera_desc">Point camera or pick photo for OCR</string>
+    <string name="home_recent_section">Recent Activity</string>
+    <string name="home_recent_empty_title">No translations yet</string>
+    <string name="home_recent_empty_desc">Your recent text, voice, and camera translations will appear here once Phase 2 translation is connected.</string>
+    <string name="home_quick_tools">Tools &amp; Workspace</string>
+    <string name="tool_history_title">History</string>
+    <string name="tool_favorites_title">Favorites</string>
+    <string name="tool_offline_title">Language Packs</string>
+    <string name="tool_settings_title">Settings</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_translate">Translate</string>
+    <string name="nav_packs">Packs</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Phase Preview / Destination Screens -->
+    <string name="feature_active_pair_format">%1$s → %2$s</string>
+    <string name="feature_change_languages">Change Language Pair</string>
+    <string name="feature_back_home">Back to Dashboard</string>
+    <string name="feature_phase_badge_2">PHASE 2 MODULE</string>
+    <string name="feature_phase_badge_3">PHASE 3 MODULE</string>
+    <string name="feature_phase_badge_4">PHASE 4 MODULE</string>
+    <string name="feature_phase_badge_5">PHASE 5 MODULE</string>
+    <string name="feature_text_summary">In Phase 2, this screen connects Google ML Kit Translation, Language Identification, Room History, and Favorites for instant offline-capable text translation.</string>
+    <string name="feature_conversation_summary">In Phase 4, this screen provides a two-speaker split interface with live speech recognition, manual correction, and Text-to-Speech playback without saving audio files.</string>
+    <string name="feature_voice_summary">In Phase 4, this screen integrates Android SpeechRecognizer and TextToSpeech with per-language availability checks and error recovery.</string>
+    <string name="feature_camera_summary">In Phase 5, this screen connects CameraX, Android Photo Picker, and ML Kit Text Recognition (OCR) with editable extracted text.</string>
+    <string name="feature_history_summary">In Phase 2, your saved Room database translation history with search, engine badges, and one-tap deletion will appear here.</string>
+    <string name="feature_favorites_summary">In Phase 2, starred phrases and important travel or study translations stored locally in Room will appear here.</string>
+    <string name="feature_packs_summary">In Phase 3, you will download, monitor, and delete on-device ML Kit language models with Wi-Fi recommendations.</string>
+
+    <!-- Settings & Info -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance_section">Appearance</string>
+    <string name="settings_theme_label">App Theme</string>
+    <string name="settings_theme_system">System Default</string>
+    <string name="settings_theme_dark">Dark (Deep Navy)</string>
+    <string name="settings_theme_light">Light (Daylight)</string>
+    <string name="settings_languages_section">Default Languages</string>
+    <string name="settings_default_source">Default Source Language</string>
+    <string name="settings_default_target">Default Target Language</string>
+    <string name="settings_accessibility_section">Accessibility</string>
+    <string name="settings_font_scale_label">Reading Text Size</string>
+    <string name="settings_font_normal">Standard</string>
+    <string name="settings_font_large">Large</string>
+    <string name="settings_font_extra_large">Extra Large</string>
+    <string name="settings_about_section">Privacy &amp; Project</string>
+    <string name="settings_privacy_title">Privacy Information</string>
+    <string name="settings_privacy_desc">How BRIDGE protects your voice, text, and offline data</string>
+    <string name="settings_about_title">About BRIDGE</string>
+    <string name="settings_about_desc">Version 1.0 • Mission, architecture &amp; feedback</string>
+    <string name="settings_replay_onboarding">Replay Welcome Tour</string>
+
+    <!-- Privacy & About -->
+    <string name="privacy_title">Privacy First by Design</string>
+    <string name="privacy_body">• No automatic audio recording storage: Voice and conversation audio is processed ephemerally and never saved to disk by default.\n\n• Offline-first capability: Core text translation uses on-device ML Kit models when downloaded, keeping sensitive text on your phone.\n\n• Optional cloud AI: Gemini contextual explanations are strictly optional and never run without an active internet connection.\n\n• Account-free core usage: Translation works without creating an account.</string>
+    <string name="about_title">About BRIDGE</string>
+    <string name="about_body">BRIDGE (Break Language Barriers. Connect Humanity.) is an accessible, multilingual Android translation application built with clean Java MVVM architecture and Material Design 3.\n\nBuilt for students, travelers, families, and communities to communicate clearly across 20 foundational languages.</string>
+    <string name="feedback_button">Share Feedback via Email</string>
+    <string name="feedback_unavailable">No email app found on this device.</string>
+
+    <!-- Phase 2: Text Translator -->
+    <string name="text_translator_title">Text Translator</string>
+    <string name="text_input_hint">Enter text to translate…</string>
+    <string name="text_char_count_format">%1$d / %2$d</string>
+    <string name="text_translate_button">Translate</string>
+    <string name="text_clear_desc">Clear input text</string>
+    <string name="text_detected_format">Detected: %1$s (%2$s)</string>
+    <string name="text_result_label">Translation</string>
+    <string name="text_engine_format">Engine: %1$s</string>
+    <string name="text_copy">Copy</string>
+    <string name="text_copied">Copied to clipboard</string>
+    <string name="text_share">Share</string>
+    <string name="text_listen">Listen</string>
+    <string name="text_save_favorite">Favorite</string>
+    <string name="text_favorited">Saved to Favorites</string>
+    <string name="text_unfavorited">Removed from Favorites</string>
+
+    <!-- Phase 2: History & Favorites -->
+    <string name="history_title">Translation History</string>
+    <string name="history_search_hint">Search source or translated text…</string>
+    <string name="history_clear_all">Clear All</string>
+    <string name="history_clear_confirm_title">Clear All History?</string>
+    <string name="history_clear_confirm_msg">This will permanently remove all saved translation history and favorites from this device.</string>
+    <string name="history_clear_confirm_btn">Delete All</string>
+    <string name="history_cancel_btn">Cancel</string>
+    <string name="history_empty_title">No Translation History</string>
+    <string name="history_empty_desc">Translations you run in Text Translator will automatically appear here.</string>
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_search_hint">Search favorite translations…</string>
+    <string name="favorites_empty_title">No Favorites Yet</string>
+    <string name="favorites_empty_desc">Tap the star icon on any translation to keep important phrases handy.</string>
+    <string name="home_recent_view_all">View All</string>
+    <string name="settings_history_section">Data &amp; History</string>
+    <string name="settings_save_history_title">Save Translation History</string>
+    <string name="settings_save_history_desc">Store translated text locally on this device</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_bridge_logo">BRIDGE logo</string>
+    <string name="cd_hero_banner">BRIDGE futuristic communication banner</string>
+    <string name="cd_onboarding_art">Illustration showing multilingual speech connection</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_delete_item">Delete translation</string>
+    <string name="cd_toggle_favorite">Toggle favorite</string>
+</resources>

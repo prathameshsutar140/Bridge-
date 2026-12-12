@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BRIDGE" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bridge_cyan</item>
+        <item name="colorOnPrimary">@color/bridge_text_on_accent</item>
+        <item name="colorPrimaryContainer">@color/bridge_cyan_soft</item>
+        <item name="colorOnPrimaryContainer">@color/bridge_cyan</item>
+
+        <item name="colorSecondary">@color/bridge_violet</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/bridge_violet_soft</item>
+        <item name="colorOnSecondaryContainer">@color/bridge_text_primary</item>
+
+        <item name="android:colorBackground">@color/bridge_bg</item>
+        <item name="colorSurface">@color/bridge_surface</item>
+        <item name="colorOnSurface">@color/bridge_text_primary</item>
+        <item name="colorSurfaceVariant">@color/bridge_surface_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/bridge_text_secondary</item>
+        <item name="colorOutline">@color/bridge_border</item>
+
+        <!-- Semantic BRIDGE attributes -->
+        <item name="bridgeBackground">@color/bridge_bg</item>
+        <item name="bridgeSurface">@color/bridge_surface</item>
+        <item name="bridgeSurfaceElevated">@color/bridge_surface_elevated</item>
+        <item name="bridgeBorder">@color/bridge_border</item>
+        <item name="bridgeTextPrimary">@color/bridge_text_primary</item>
+        <item name="bridgeTextSecondary">@color/bridge_text_secondary</item>
+        <item name="bridgeAccentCyan">@color/bridge_cyan</item>
+        <item name="bridgeAccentViolet">@color/bridge_violet</item>
+
+        <item name="android:windowBackground">@color/bridge_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+    </style>
+</resources>

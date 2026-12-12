@@ -1,0 +1,6 @@
+{
+  "name": "BRIDGE",
+  "description": "Break Language Barriers. Connect Humanity. Multilingual text, voice, camera, and offline Android translator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
