@@ -179,6 +179,74 @@
     <string name="pair_offline_checking">Checking offline pack readiness…</string>
     <string name="pair_offline_tap_to_manage">%1$s • Manage Packs</string>
 
+    <!-- Phase 4: Voice Translator & Live Conversation -->
+    <string name="voice_title">Voice Translator</string>
+    <string name="voice_tap_to_speak">Tap microphone and speak naturally</string>
+    <string name="voice_listening_status">Listening… speak now</string>
+    <string name="voice_translating_status">Translating speech…</string>
+    <string name="voice_btn_start">Start</string>
+    <string name="voice_btn_stop">Stop</string>
+    <string name="voice_btn_retry">Retry</string>
+    <string name="voice_transcript_label">Recognized Speech (Editable)</string>
+    <string name="voice_transcript_hint">Live transcription appears here as you speak. You can also edit or type text…</string>
+    <string name="voice_translate_transcript_btn">Translate Speech Text</string>
+    <string name="voice_auto_speak_title">Auto-speak translated result</string>
+    <string name="voice_grant_mic_btn">Grant Microphone Access</string>
+    <string name="voice_mic_permission_needed">Microphone permission is required for live voice input. You can still type or edit text below.</string>
+    <string name="voice_speech_auto_warning">Auto-Detect cannot be used for microphone input. Select a spoken source language.</string>
+    <string name="voice_speech_unavailable">Speech recognition service is not available on this device.</string>
+    <string name="voice_tts_unavailable_note">Note: Spoken TTS playback is unavailable for %1$s on this device; text translation works normally.</string>
+    <string name="voice_privacy_ephemeral">Audio streams ephemerally to recognition and is never recorded or saved.</string>
+    <string name="cd_voice_mic">Start or stop voice microphone</string>
+
+    <string name="conv_title">Live Conversation</string>
+    <string name="conv_speaker_a">Speaker A</string>
+    <string name="conv_speaker_b">Speaker B</string>
+    <string name="conv_speak_format">Speak %1$s</string>
+    <string name="conv_listening_format">Listening for %1$s (%2$s)…</string>
+    <string name="conv_save_history_label">Save conversation text</string>
+    <string name="conv_privacy_note">Text-only optional history • Audio is never recorded</string>
+    <string name="conv_saved_sessions">Saved</string>
+    <string name="conv_clear_btn">Clear</string>
+    <string name="conv_clear_confirm_title">Clear Current Conversation?</string>
+    <string name="conv_clear_confirm_msg">This removes all visible messages from the current screen.</string>
+    <string name="conv_empty_title">Start a Two-Person Conversation</string>
+    <string name="conv_empty_desc">Tap Speaker A or Speaker B below to speak in your language. Tap any bubble to replay speech or correct text.</string>
+    <string name="conv_edit_title">Correct Recognized Message</string>
+    <string name="conv_edit_hint">Edit message text…</string>
+    <string name="conv_edit_save">Save &amp; Re-translate</string>
+    <string name="conv_type_message_title">Type Message for %1$s</string>
+    <string name="conv_saved_sessions_title">Saved Conversations</string>
+    <string name="conv_saved_empty">No saved conversations yet. Turn on "Save conversation text" to store sessions locally.</string>
+    <string name="conv_delete_session_btn">Delete</string>
+    <string name="conv_play_translation">Play</string>
+    <string name="conv_edit_message">Correct</string>
+    <string name="cd_conv_type_a">Type message manually for Speaker A</string>
+    <string name="cd_conv_type_b">Type message manually for Speaker B</string>
+    <string name="cd_conv_saved_sessions">Open saved conversations</string>
+    <string name="cd_conv_clear">Clear conversation</string>
+    <string name="settings_save_conv_title">Save Conversation History</string>
+    <string name="settings_save_conv_desc">Optionally store Live Conversation text transcripts locally (audio is never saved)</string>
+
+    <!-- Phase 5: Camera & Photo Translator (OCR) -->
+    <string name="camera_title">Camera &amp; Photo</string>
+    <string name="camera_enable_live_btn">Enable Camera</string>
+    <string name="camera_permission_placeholder">Tap Enable Camera to scan live signs or menus, or choose Pick Photo without camera permission.</string>
+    <string name="camera_permission_denied">Camera permission denied. You can still select any photo using Pick Photo.</string>
+    <string name="camera_unavailable">Camera hardware is unavailable on this device. Use Pick Photo to scan images.</string>
+    <string name="camera_capture_btn">Capture</string>
+    <string name="camera_pick_photo_btn">Pick Photo</string>
+    <string name="camera_retake_btn">Live Cam</string>
+    <string name="camera_rescan_btn">Re-scan</string>
+    <string name="camera_ocr_scanning">Scanning image text (OCR)…</string>
+    <string name="camera_ocr_no_text">No clear text detected in this image. Try closer framing, better lighting, or type/edit text below.</string>
+    <string name="camera_extracted_label">Extracted Text (Editable)</string>
+    <string name="camera_extracted_hint">Recognized text from your photo appears here. Edit any lines before translating…</string>
+    <string name="camera_translate_btn">Translate Extracted Text</string>
+    <string name="camera_script_unsupported_note">Note: On-device ML Kit OCR does not natively support %1$s script yet; Latin OCR fallback is active and you can edit extracted text manually.</string>
+    <string name="camera_script_auto_note">Auto-Detect uses Latin OCR for scanning. Select Hindi/Marathi/Chinese/Japanese/Korean as Source for those scripts.</string>
+    <string name="cd_camera_preview_image">Selected or captured photo preview</string>
+
     <!-- Accessibility Content Descriptions -->
     <string name="cd_back">Navigate back</string>
     <string name="cd_bridge_logo">BRIDGE logo</string>

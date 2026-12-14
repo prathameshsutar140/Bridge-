@@ -31,33 +31,18 @@
 
     <fragment
         android:id="@+id/conversationTranslatorFragment"
-        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
-        android:label="@string/mode_conversation_title">
-        <argument
-            android:name="featureKey"
-            android:defaultValue="conversation"
-            app:argType="string" />
-    </fragment>
+        android:name="com.example.bridge.ui.conversation.LiveConversationFragment"
+        android:label="@string/mode_conversation_title" />
 
     <fragment
         android:id="@+id/voiceTranslatorFragment"
-        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
-        android:label="@string/mode_voice_title">
-        <argument
-            android:name="featureKey"
-            android:defaultValue="voice"
-            app:argType="string" />
-    </fragment>
+        android:name="com.example.bridge.ui.voice.VoiceTranslatorFragment"
+        android:label="@string/mode_voice_title" />
 
     <fragment
         android:id="@+id/cameraTranslatorFragment"
-        android:name="com.example.bridge.ui.feature.PhaseFeatureFragment"
-        android:label="@string/mode_camera_title">
-        <argument
-            android:name="featureKey"
-            android:defaultValue="camera"
-            app:argType="string" />
-    </fragment>
+        android:name="com.example.bridge.ui.camera.CameraTranslatorFragment"
+        android:label="@string/mode_camera_title" />
 
     <fragment
         android:id="@+id/historyFragment"

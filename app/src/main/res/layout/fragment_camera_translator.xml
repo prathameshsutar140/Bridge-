@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/bridgeBackground"
+    android:clipToPadding="false"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxWidth="600dp"
+            android:orientation="vertical">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnCameraBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_pill_surface"
+                    android:contentDescription="@string/cd_back"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="?attr/bridgeTextPrimary" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:text="@string/camera_title"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Headline"
+                    android:textColor="?attr/bridgeTextPrimary"
+                    android:textSize="22sp" />
+
+                <ImageButton
+                    android:id="@+id/btnCameraHistory"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_pill_surface"
+                    android:contentDescription="@string/history_title"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_history"
+                    app:tint="?attr/bridgeAccentCyan" />
+            </LinearLayout>
+
+            <!-- Language Pair Selector -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <LinearLayout
+                        android:id="@+id/btnCameraSource"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_pill_surface"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:minHeight="52dp"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_from_label"
+                            android:textColor="?attr/bridgeAccentCyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvCameraSourceName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Title"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnCameraSwap"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@drawable/bg_icon_circle_cyan"
+                        android:contentDescription="@string/home_swap_desc"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_swap"
+                        app:tint="?attr/bridgeAccentCyan" />
+
+                    <LinearLayout
+                        android:id="@+id/btnCameraTarget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_pill_surface"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:minHeight="52dp"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_to_label"
+                            android:textColor="?attr/bridgeAccentViolet"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvCameraTargetName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Title"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- OCR Script / Capability Note -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCameraScriptNotice"
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:visibility="gone"
+                app:strokeColor="?attr/bridgeAccentViolet">
+
+                <TextView
+                    android:id="@+id/tvCameraScriptNotice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                    android:textColor="?attr/bridgeTextSecondary"
+                    android:textSize="12sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CameraX Live Preview + Captured/Picked Image Preview -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardCornerRadius="22dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="260dp"
+                    android:background="@color/bridge_navy_deep">
+
+                    <androidx.camera.view.PreviewView
+                        android:id="@+id/previewCameraView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivCapturedPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cd_camera_preview_image"
+                        android:scaleType="fitCenter"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutCameraPlaceholder"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_icon_circle_cyan"
+                            android:contentDescription="@null"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_camera"
+                            app:tint="?attr/bridgeAccentCyan" />
+
+                        <TextView
+                            android:id="@+id/tvCameraPlaceholderMsg"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center"
+                            android:text="@string/camera_permission_placeholder"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                            android:textColor="#CBD5E1"
+                            android:textSize="13sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCameraEnableLive"
+                            style="@style/Widget.BRIDGE.PrimaryButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/camera_enable_live_btn" />
+                    </LinearLayout>
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Capture / Pick Photo / Live Cam Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCapturePhoto"
+                    style="@style/Widget.BRIDGE.PrimaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/camera_capture_btn"
+                    android:textSize="13sp"
+                    app:icon="@drawable/ic_camera"
+                    app:iconSize="18dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPickPhoto"
+                    style="@style/Widget.BRIDGE.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/camera_pick_photo_btn"
+                    android:textSize="13sp"
+                    app:icon="@drawable/ic_photo_library"
+                    app:iconSize="18dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToggleLiveCamera"
+                    style="@style/Widget.BRIDGE.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/camera_retake_btn"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_refresh"
+                    app:iconSize="18dp" />
+            </LinearLayout>
+
+            <!-- Poor Image Quality Warning Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCameraQualityWarning"
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:strokeColor="@color/bridge_warning">
+
+                <TextView
+                    android:id="@+id/tvCameraQualityWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                    android:textColor="@color/bridge_warning"
+                    android:textSize="13sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Loading Status -->
+            <LinearLayout
+                android:id="@+id/layoutCameraLoading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_pill_surface"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    app:indicatorColor="@color/bridge_cyan"
+                    app:indicatorSize="22dp"
+                    app:trackThickness="3dp" />
+
+                <TextView
+                    android:id="@+id/tvCameraLoadingStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                    android:textColor="?attr/bridgeTextPrimary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Editable Extracted Text Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/camera_extracted_label"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                            android:textColor="?attr/bridgeAccentCyan" />
+
+                        <TextView
+                            android:id="@+id/tvCameraScriptBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_surface"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                            android:textColor="?attr/bridgeTextSecondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCameraExtractedText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@android:color/transparent"
+                        android:gravity="top|start"
+                        android:hint="@string/camera_extracted_hint"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minHeight="96dp"
+                        android:paddingVertical="6dp"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                        android:textColor="?attr/bridgeTextPrimary"
+                        android:textColorHint="?attr/bridgeTextSecondary"
+                        android:textSize="16sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCameraTranslate"
+                            style="@style/Widget.BRIDGE.PrimaryButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="@string/camera_translate_btn"
+                            android:textSize="14sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCameraRescan"
+                            style="@style/Widget.BRIDGE.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/camera_rescan_btn"
+                            android:textSize="13sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Error Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCameraError"
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                app:strokeColor="@color/bridge_error">
+
+                <TextView
+                    android:id="@+id/tvCameraError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="14dp"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                    android:textColor="@color/bridge_error"
+                    android:textSize="14sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Translation Result Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCameraResult"
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                app:strokeColor="?attr/bridgeAccentCyan">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/text_result_label"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                            android:textColor="?attr/bridgeAccentCyan" />
+
+                        <TextView
+                            android:id="@+id/tvCameraEngineUsed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_surface"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                            android:textColor="?attr/bridgeTextSecondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvCameraTranslatedResult"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                        android:textColor="?attr/bridgeTextPrimary"
+                        android:textIsSelectable="true"
+                        android:textSize="18sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="?attr/bridgeBorder" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCameraListen"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_listen"
+                            android:textColor="?attr/bridgeAccentCyan"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_volume_up"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeAccentCyan" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCameraCopy"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_copy"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_copy"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeTextPrimary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCameraShare"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_share"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_share"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeTextPrimary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCameraFavorite"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_save_favorite"
+                            android:textColor="?attr/bridgeAccentViolet"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_star_outline"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeAccentViolet" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

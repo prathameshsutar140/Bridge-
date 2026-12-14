@@ -106,6 +106,7 @@ public class SettingsFragment extends Fragment {
 
         BridgePreferences prefs = new BridgePreferences(requireContext());
         binding.switchSaveHistory.setChecked(prefs.isSaveHistoryEnabled());
+        binding.switchSaveConversationHistory.setChecked(prefs.isSaveConversationHistory());
     }
 
     private void setupListeners() {
@@ -161,6 +162,9 @@ public class SettingsFragment extends Fragment {
 
         binding.switchSaveHistory.setOnCheckedChangeListener((buttonView, isChecked) ->
                 new BridgePreferences(requireContext()).setSaveHistoryEnabled(isChecked));
+
+        binding.switchSaveConversationHistory.setOnCheckedChangeListener((buttonView, isChecked) ->
+                new BridgePreferences(requireContext()).setSaveConversationHistory(isChecked));
 
         binding.btnReplayOnboarding.setOnClickListener(v -> {
             viewModel.resetOnboardingForReplay();

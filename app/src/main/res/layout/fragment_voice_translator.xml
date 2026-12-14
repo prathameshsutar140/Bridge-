@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/bridgeBackground"
+    android:clipToPadding="false"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxWidth="600dp"
+            android:orientation="vertical">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnVoiceBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_pill_surface"
+                    android:contentDescription="@string/cd_back"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="?attr/bridgeTextPrimary" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:text="@string/voice_title"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Headline"
+                    android:textColor="?attr/bridgeTextPrimary"
+                    android:textSize="22sp" />
+
+                <ImageButton
+                    android:id="@+id/btnVoiceHistory"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_pill_surface"
+                    android:contentDescription="@string/history_title"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_history"
+                    app:tint="?attr/bridgeAccentCyan" />
+            </LinearLayout>
+
+            <!-- Language Pair Selector -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <LinearLayout
+                        android:id="@+id/btnVoiceSource"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_pill_surface"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:minHeight="52dp"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_from_label"
+                            android:textColor="?attr/bridgeAccentCyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvVoiceSourceName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Title"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnVoiceSwap"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@drawable/bg_icon_circle_cyan"
+                        android:contentDescription="@string/home_swap_desc"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_swap"
+                        app:tint="?attr/bridgeAccentCyan" />
+
+                    <LinearLayout
+                        android:id="@+id/btnVoiceTarget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_pill_surface"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:minHeight="52dp"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_to_label"
+                            android:textColor="?attr/bridgeAccentViolet"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvVoiceTargetName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Title"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Capability / Permission Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardVoiceNotice"
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:visibility="gone"
+                app:strokeColor="@color/bridge_warning">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/tvVoiceNotice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                        android:textColor="@color/bridge_warning"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVoiceGrantPermission"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/voice_grant_mic_btn"
+                        android:textColor="?attr/bridgeAccentCyan"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Microphone Control Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <ImageButton
+                        android:id="@+id/btnVoiceMic"
+                        android:layout_width="88dp"
+                        android:layout_height="88dp"
+                        android:background="@drawable/bg_icon_circle_cyan"
+                        android:contentDescription="@string/cd_voice_mic"
+                        android:padding="24dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_mic"
+                        app:tint="?attr/bridgeAccentCyan" />
+
+                    <TextView
+                        android:id="@+id/tvVoiceMicStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:text="@string/voice_tap_to_speak"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Title"
+                        android:textColor="?attr/bridgeTextPrimary"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/progressVoiceLevel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:visibility="invisible"
+                        app:indicatorColor="@color/bridge_cyan"
+                        app:trackCornerRadius="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="@string/voice_privacy_ephemeral"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                        android:textColor="?attr/bridgeTextSecondary"
+                        android:textSize="11sp" />
+
+                    <!-- Start / Stop / Retry Controls -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVoiceStart"
+                            style="@style/Widget.BRIDGE.PrimaryButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:text="@string/voice_btn_start"
+                            android:textSize="13sp"
+                            app:icon="@drawable/ic_mic"
+                            app:iconSize="18dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVoiceStop"
+                            style="@style/Widget.BRIDGE.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:layout_weight="1"
+                            android:enabled="false"
+                            android:text="@string/voice_btn_stop"
+                            android:textSize="13sp"
+                            app:icon="@drawable/ic_stop"
+                            app:iconSize="18dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVoiceRetry"
+                            style="@style/Widget.BRIDGE.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:text="@string/voice_btn_retry"
+                            android:textSize="13sp"
+                            app:icon="@drawable/ic_refresh"
+                            app:iconSize="18dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Auto-speak toggle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_pill_surface"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/voice_auto_speak_title"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                    android:textColor="?attr/bridgeTextPrimary"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchVoiceAutoSpeak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <!-- Live / Editable Transcript Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/voice_transcript_label"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                        android:textColor="?attr/bridgeAccentCyan" />
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etVoiceTranscript"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@android:color/transparent"
+                        android:gravity="top|start"
+                        android:hint="@string/voice_transcript_hint"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minHeight="80dp"
+                        android:paddingVertical="6dp"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                        android:textColor="?attr/bridgeTextPrimary"
+                        android:textColorHint="?attr/bridgeTextSecondary"
+                        android:textSize="16sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVoiceTranslateManual"
+                        style="@style/Widget.BRIDGE.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/voice_translate_transcript_btn" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Error Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardVoiceError"
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                app:strokeColor="@color/bridge_error">
+
+                <TextView
+                    android:id="@+id/tvVoiceError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="14dp"
+                    android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                    android:textColor="@color/bridge_error"
+                    android:textSize="14sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Translation Result Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardVoiceResult"
+                style="@style/Widget.BRIDGE.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                app:strokeColor="?attr/bridgeAccentViolet">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/text_result_label"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                            android:textColor="?attr/bridgeAccentViolet" />
+
+                        <TextView
+                            android:id="@+id/tvVoiceEngineUsed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_surface"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                            android:textColor="?attr/bridgeTextSecondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvVoiceTranslatedResult"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Body"
+                        android:textColor="?attr/bridgeTextPrimary"
+                        android:textIsSelectable="true"
+                        android:textSize="19sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="?attr/bridgeBorder" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVoiceListen"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_listen"
+                            android:textColor="?attr/bridgeAccentCyan"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_volume_up"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeAccentCyan" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVoiceCopy"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_copy"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_copy"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeTextPrimary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVoiceShare"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_share"
+                            android:textColor="?attr/bridgeTextPrimary"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_share"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeTextPrimary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVoiceFavorite"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="4dp"
+                            android:text="@string/text_save_favorite"
+                            android:textColor="?attr/bridgeAccentViolet"
+                            android:textSize="12sp"
+                            app:icon="@drawable/ic_star_outline"
+                            app:iconGravity="textTop"
+                            app:iconTint="?attr/bridgeAccentViolet" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

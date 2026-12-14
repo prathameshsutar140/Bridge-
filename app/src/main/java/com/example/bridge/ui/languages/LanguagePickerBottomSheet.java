@@ -35,16 +35,24 @@ public class LanguagePickerBottomSheet extends BottomSheetDialogFragment {
 
     private static final String ARG_IS_SOURCE = "arg_is_source";
     private static final String ARG_SELECTED_CODE = "arg_selected_code";
+    private static final String ARG_ALLOW_AUTO = "arg_allow_auto";
 
     private BottomSheetLanguagePickerBinding binding;
     private LanguageListAdapter adapter;
     private boolean isSource;
+    private boolean allowAutoDetect;
 
     public static LanguagePickerBottomSheet newInstance(boolean isSource, String selectedCode) {
+        return newInstance(isSource, selectedCode, isSource);
+    }
+
+    public static LanguagePickerBottomSheet newInstance(
+            boolean isSource, String selectedCode, boolean allowAutoDetect) {
         LanguagePickerBottomSheet sheet = new LanguagePickerBottomSheet();
         Bundle args = new Bundle();
         args.putBoolean(ARG_IS_SOURCE, isSource);
         args.putString(ARG_SELECTED_CODE, selectedCode);
+        args.putBoolean(ARG_ALLOW_AUTO, allowAutoDetect);
         sheet.setArguments(args);
         return sheet;
     }
@@ -65,6 +73,7 @@ public class LanguagePickerBottomSheet extends BottomSheetDialogFragment {
 
         Bundle args = getArguments();
         isSource = args != null && args.getBoolean(ARG_IS_SOURCE, true);
+        allowAutoDetect = args != null && args.getBoolean(ARG_ALLOW_AUTO, isSource);
         String selectedCode = args != null
                 ? args.getString(ARG_SELECTED_CODE, LanguageRegistry.DEFAULT_SOURCE_CODE)
                 : LanguageRegistry.DEFAULT_SOURCE_CODE;
@@ -114,7 +123,7 @@ public class LanguagePickerBottomSheet extends BottomSheetDialogFragment {
     }
 
     private void updateList(String query) {
-        List<LanguageItem> filtered = LanguageRegistry.search(query, isSource);
+        List<LanguageItem> filtered = LanguageRegistry.search(query, allowAutoDetect);
         adapter.submitList(filtered);
         binding.tvPickerEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
     }

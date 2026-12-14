@@ -5,6 +5,25 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Runtime permission for live microphone speech recognition in Voice & Live Conversation -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Runtime permission for CameraX OCR capture (hardware optional so tablets/emulators work with Photo Picker) -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Package visibility for Android Speech Recognition and Text-to-Speech services on Android 11+ -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".BridgeApplication"
         android:allowBackup="true"

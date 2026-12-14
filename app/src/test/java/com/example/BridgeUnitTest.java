@@ -5,11 +5,19 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import android.speech.SpeechRecognizer;
+
 import com.example.bridge.data.local.BridgeDatabase;
+import com.example.bridge.data.local.ConversationEntity;
+import com.example.bridge.data.local.ConversationMessageEntity;
 import com.example.bridge.data.local.LanguagePackEntity;
 import com.example.bridge.data.local.TranslationHistoryEntity;
 import com.example.bridge.data.model.LanguageItem;
 import com.example.bridge.data.registry.LanguageRegistry;
+import com.example.bridge.ocr.ImageQualityAnalyzer;
+import com.example.bridge.ocr.OcrScriptMapper;
+import com.example.bridge.speech.SpeechLocaleMapper;
+import com.example.bridge.speech.SpeechRecognitionHelper;
 import com.example.bridge.translator.TranslationError;
 import com.example.bridge.translator.TranslationResult;
 
@@ -143,9 +151,101 @@ public class BridgeUnitTest {
     }
 
     @Test
-    public void databaseMigrationOneToTwoTargetsCorrectVersions() {
+    public void databaseMigrationsTargetExpectedVersions() {
         assertNotNull(BridgeDatabase.MIGRATION_1_2);
         assertEquals(1, BridgeDatabase.MIGRATION_1_2.startVersion);
         assertEquals(2, BridgeDatabase.MIGRATION_1_2.endVersion);
+
+        assertNotNull(BridgeDatabase.MIGRATION_2_3);
+        assertEquals(2, BridgeDatabase.MIGRATION_2_3.startVersion);
+        assertEquals(3, BridgeDatabase.MIGRATION_2_3.endVersion);
+    }
+
+    @Test
+    public void speechLocaleMapperMapsLanguagesAndRespectsCapabilities() {
+        assertEquals("en-US", SpeechLocaleMapper.toSpeechLocaleTag("en"));
+        assertEquals("hi-IN", SpeechLocaleMapper.toSpeechLocaleTag("hi"));
+        assertEquals("ja-JP", SpeechLocaleMapper.toSpeechLocaleTag("ja"));
+        assertEquals(null, SpeechLocaleMapper.toSpeechLocaleTag(LanguageRegistry.AUTO_CODE));
+
+        assertFalse(SpeechLocaleMapper.isSpeechSupported(LanguageRegistry.AUTO_CODE));
+        assertTrue(SpeechLocaleMapper.isSpeechSupported("pa"));
+        assertFalse(SpeechLocaleMapper.isTtsSupported("pa"));
+        assertTrue(SpeechLocaleMapper.isTtsSupported("en"));
+    }
+
+    @Test
+    public void speechErrorMapperProducesReadableMessages() {
+        String noMatch = SpeechRecognitionHelper.mapErrorCode(SpeechRecognizer.ERROR_NO_MATCH);
+        assertNotNull(noMatch);
+        assertTrue(noMatch.contains("Retry"));
+
+        String perm = SpeechRecognitionHelper.mapErrorCode(
+                SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS);
+        assertNotNull(perm);
+        assertTrue(perm.toLowerCase().contains("permission"));
+    }
+
+    @Test
+    public void conversationEntitiesStoreSpeakerRolesAndTranscripts() {
+        long now = 1700000010000L;
+        ConversationEntity session = new ConversationEntity(
+                "en", "hi", "English ↔ Hindi: Hello", now, now);
+        session.setId(7L);
+        assertEquals(7L, session.getId());
+        assertEquals("en", session.getSpeakerALang());
+        assertEquals("hi", session.getSpeakerBLang());
+
+        ConversationMessageEntity msg = new ConversationMessageEntity(
+                7L,
+                ConversationMessageEntity.SPEAKER_B,
+                "hi",
+                "en",
+                "नमस्ते",
+                "Hello",
+                "ML Kit On-Device",
+                now
+        );
+        assertEquals(ConversationMessageEntity.SPEAKER_B, msg.getSpeakerRole());
+        assertEquals("नमस्ते", msg.getOriginalText());
+        assertEquals("Hello", msg.getTranslatedText());
+    }
+
+    @Test
+    public void ocrScriptMapperRoutesSupportedAndFallbackScripts() {
+        assertEquals(OcrScriptMapper.OcrScript.LATIN, OcrScriptMapper.resolveScript("en"));
+        assertEquals(OcrScriptMapper.OcrScript.DEVANAGARI, OcrScriptMapper.resolveScript("hi"));
+        assertEquals(OcrScriptMapper.OcrScript.DEVANAGARI, OcrScriptMapper.resolveScript("mr"));
+        assertEquals(OcrScriptMapper.OcrScript.CHINESE, OcrScriptMapper.resolveScript("zh"));
+        assertEquals(OcrScriptMapper.OcrScript.JAPANESE, OcrScriptMapper.resolveScript("ja"));
+        assertEquals(OcrScriptMapper.OcrScript.KOREAN, OcrScriptMapper.resolveScript("ko"));
+        assertEquals(
+                OcrScriptMapper.OcrScript.UNSUPPORTED_ON_DEVICE,
+                OcrScriptMapper.resolveScript("ta"));
+
+        assertTrue(OcrScriptMapper.isScriptSupportedOnDevice("hi"));
+        assertFalse(OcrScriptMapper.isScriptSupportedOnDevice("ar"));
+    }
+
+    @Test
+    public void imageQualityAnalyzerFlagsDarkBlurryAndLowResImages() {
+        ImageQualityAnalyzer.QualityReport good =
+                ImageQualityAnalyzer.evaluateMetrics(1080, 1920, 130.0, 24.0);
+        assertFalse(good.isPoorQuality());
+
+        ImageQualityAnalyzer.QualityReport lowRes =
+                ImageQualityAnalyzer.evaluateMetrics(200, 150, 128.0, 22.0);
+        assertTrue(lowRes.isPoorQuality());
+        assertTrue(lowRes.getWarningMessage().contains("resolution"));
+
+        ImageQualityAnalyzer.QualityReport tooDark =
+                ImageQualityAnalyzer.evaluateMetrics(1080, 1920, 25.0, 20.0);
+        assertTrue(tooDark.isPoorQuality());
+        assertTrue(tooDark.getWarningMessage().contains("dark"));
+
+        ImageQualityAnalyzer.QualityReport blurry =
+                ImageQualityAnalyzer.evaluateMetrics(1080, 1920, 120.0, 5.0);
+        assertTrue(blurry.isPoorQuality());
+        assertTrue(blurry.getWarningMessage().contains("blurry"));
     }
 }

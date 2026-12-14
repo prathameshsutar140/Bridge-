@@ -22,6 +22,8 @@ public class BridgePreferences {
     private static final String KEY_FONT_SCALE = "accessibility_font_scale";
     private static final String KEY_SAVE_HISTORY = "save_history_enabled";
     private static final String KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads";
+    private static final String KEY_SAVE_CONVERSATION_HISTORY = "save_conversation_history";
+    private static final String KEY_AUTO_SPEAK_VOICE = "auto_speak_voice_result";
 
     public static final int THEME_SYSTEM = 0;
     public static final int THEME_DARK = 1;
@@ -136,5 +138,21 @@ public class BridgePreferences {
 
     public void setWifiOnlyDownloads(boolean wifiOnly) {
         prefs.edit().putBoolean(KEY_WIFI_ONLY_DOWNLOADS, wifiOnly).apply();
+    }
+
+    public boolean isSaveConversationHistory() {
+        return prefs.getBoolean(KEY_SAVE_CONVERSATION_HISTORY, false);
+    }
+
+    public void setSaveConversationHistory(boolean enabled) {
+        prefs.edit().putBoolean(KEY_SAVE_CONVERSATION_HISTORY, enabled).apply();
+    }
+
+    public boolean isAutoSpeakVoiceResult() {
+        return prefs.getBoolean(KEY_AUTO_SPEAK_VOICE, true);
+    }
+
+    public void setAutoSpeakVoiceResult(boolean autoSpeak) {
+        prefs.edit().putBoolean(KEY_AUTO_SPEAK_VOICE, autoSpeak).apply();
     }
 }
