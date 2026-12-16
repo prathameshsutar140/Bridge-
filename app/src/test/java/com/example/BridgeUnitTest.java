@@ -8,7 +8,7 @@ import static org.junit.Assert.assertTrue;
 import android.speech.SpeechRecognizer;
 
 import com.example.bridge.ai.AiAssistResult;
-import com.example.bridge.ai.PlaceholderAiRepository;
+import com.example.bridge.ai.FirebaseAiRepository;
 import com.example.bridge.data.local.BridgeDatabase;
 import com.example.bridge.data.local.ConversationEntity;
 import com.example.bridge.data.local.ConversationMessageEntity;
@@ -22,11 +22,14 @@ import com.example.bridge.speech.SpeechLocaleMapper;
 import com.example.bridge.speech.SpeechRecognitionHelper;
 import com.example.bridge.translator.TranslationError;
 import com.example.bridge.translator.TranslationResult;
+import com.google.firebase.ai.type.QuotaExceededException;
+import com.google.firebase.ai.type.ServerException;
 
 import org.junit.Test;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.TimeoutException;
 
 /**
  * Unit tests for BRIDGE LanguageRegistry, capability metadata, Translation models,
@@ -252,26 +255,44 @@ public class BridgeUnitTest {
     }
 
     @Test
-    public void placeholderAiTranslationPreviewIncludesAllLabeledFields() {
-        AiAssistResult result = PlaceholderAiRepository.buildSampleTranslationPreview(
+    public void firebaseAiBuildsGroundedPromptsAndLiveResultModel() {
+        String translationPrompt = FirebaseAiRepository.buildTranslationPrompt(
                 "Break a leg", "शुभकामनाएं", "English", "Hindi");
-        assertTrue(result.isSamplePreview());
-        assertTrue(result.getNaturalTranslation().contains("[Sample Preview]"));
-        assertTrue(result.getFormalAlternative().contains("[Sample Preview]"));
-        assertTrue(result.getInformalAlternative().contains("[Sample Preview]"));
-        assertTrue(result.getIdiomExplanation().contains("[Sample Preview]"));
-        assertTrue(result.getCulturalContext().contains("[Sample Preview]"));
-        assertFalse(result.getConversationSuggestions().isEmpty());
+        assertTrue(translationPrompt.contains("English"));
+        assertTrue(translationPrompt.contains("Hindi"));
+        assertTrue(translationPrompt.contains("Break a leg"));
+        assertTrue(translationPrompt.contains("शुभकामनाएं"));
+
+        String convPrompt = FirebaseAiRepository.buildConversationPrompt(
+                "Where is the station?", "English", "Japanese");
+        assertTrue(convPrompt.contains("Speaker A (English)"));
+        assertTrue(convPrompt.contains("Speaker B (Japanese)"));
+        assertTrue(convPrompt.contains("Where is the station?"));
+
+        AiAssistResult liveResult = new AiAssistResult(
+                false,
+                "Good luck today!",
+                "Wishing you great success.",
+                "You've got this!",
+                "Theater idiom meaning good luck.",
+                "Use polite tone with elders.",
+                Arrays.asList("Thank you!", "See you soon.")
+        );
+        assertFalse(liveResult.isSamplePreview());
+        assertEquals(2, liveResult.getConversationSuggestions().size());
     }
 
     @Test
-    public void placeholderAiConversationPreviewBuildsReplySuggestions() {
-        AiAssistResult result = PlaceholderAiRepository.buildSampleConversationPreview(
-                "Where is the bus stop?", "English", "Japanese");
-        assertTrue(result.isSamplePreview());
-        assertTrue(result.getNaturalTranslation().contains("[Sample Preview]"));
-        assertTrue(result.getNaturalTranslation().contains("English"));
-        assertTrue(result.getNaturalTranslation().contains("Japanese"));
-        assertTrue(result.getConversationSuggestions().size() >= 3);
+    public void firebaseAiFailoverDistinguishesTransientFromAuthErrors() {
+        assertTrue(FirebaseAiRepository.isTransientError(new TimeoutException("Timed out")));
+        assertTrue(FirebaseAiRepository.isTransientError(
+                new QuotaExceededException("429 quota exceeded", null)));
+        assertTrue(FirebaseAiRepository.isTransientError(
+                new ServerException("503 Service unavailable", null)));
+
+        assertFalse(FirebaseAiRepository.isTransientError(
+                new ServerException("403 App Check token rejected", null)));
+        assertFalse(FirebaseAiRepository.isTransientError(
+                new ServerException("400 Invalid thinking level", null)));
     }
 }

@@ -10,7 +10,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.example.bridge.ai.AiAssistCallback;
 import com.example.bridge.ai.AiAssistResult;
 import com.example.bridge.ai.AiRepository;
-import com.example.bridge.ai.PlaceholderAiRepository;
+import com.example.bridge.ai.FirebaseAiRepository;
 
 /**
  * ViewModel backing {@link AiAssistBottomSheet} and delegating all AI requests
@@ -26,7 +26,7 @@ public class AiAssistViewModel extends AndroidViewModel {
 
     public AiAssistViewModel(@NonNull Application application) {
         super(application);
-        this.aiRepository = new PlaceholderAiRepository(application);
+        this.aiRepository = new FirebaseAiRepository(application);
     }
 
     public LiveData<Boolean> getLoading() {
