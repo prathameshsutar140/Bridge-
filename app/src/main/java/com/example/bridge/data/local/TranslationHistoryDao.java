@@ -49,4 +49,13 @@ public interface TranslationHistoryDao {
 
     @Query("SELECT COUNT(*) FROM translation_history")
     int getCountSync();
+
+    @Query("SELECT * FROM translation_history ORDER BY created_at DESC")
+    List<TranslationHistoryEntity> getAllHistorySync();
+
+    @Query("SELECT * FROM translation_history WHERE id = :id LIMIT 1")
+    TranslationHistoryEntity getByIdSync(long id);
+
+    @Query("SELECT * FROM translation_history WHERE created_at = :createdAt AND source_language = :sourceLang AND target_language = :targetLang AND source_text = :sourceText LIMIT 1")
+    TranslationHistoryEntity findMatchingSync(long createdAt, String sourceLang, String targetLang, String sourceText);
 }

@@ -39,4 +39,16 @@ public interface ConversationDao {
 
     @Query("DELETE FROM conversation_messages WHERE conversation_id = :conversationId")
     void deleteMessagesForConversation(long conversationId);
+
+    @Query("SELECT * FROM conversations ORDER BY updated_at DESC")
+    List<ConversationEntity> getAllConversationsSync();
+
+    @Query("SELECT * FROM conversations WHERE id = :conversationId LIMIT 1")
+    ConversationEntity getConversationByIdSync(long conversationId);
+
+    @Query("SELECT * FROM conversations WHERE created_at = :createdAt AND speaker_a_lang = :speakerALang AND speaker_b_lang = :speakerBLang LIMIT 1")
+    ConversationEntity findMatchingConversationSync(long createdAt, String speakerALang, String speakerBLang);
+
+    @Query("SELECT * FROM conversation_messages WHERE conversation_id = :conversationId AND created_at = :createdAt AND speaker_role = :speakerRole AND original_text = :originalText LIMIT 1")
+    ConversationMessageEntity findMatchingMessageSync(long conversationId, long createdAt, int speakerRole, String originalText);
 }

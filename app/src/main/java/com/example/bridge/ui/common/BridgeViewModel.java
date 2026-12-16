@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.bridge.cloud.CloudSyncRepository;
 import com.example.bridge.data.model.LanguageItem;
 import com.example.bridge.data.preferences.BridgePreferences;
 import com.example.bridge.data.registry.LanguageRegistry;
@@ -14,11 +15,12 @@ import com.example.bridge.utils.NetworkUtils;
 
 /**
  * Shared ViewModel holding active language selection, theme mode, font scale,
- * and live connectivity status across Phase 1 screens.
+ * and live connectivity status across BRIDGE screens.
  */
 public class BridgeViewModel extends AndroidViewModel {
 
     private final BridgePreferences preferences;
+    private final CloudSyncRepository cloudSyncRepository;
 
     private final MutableLiveData<String> sourceLanguageCode = new MutableLiveData<>();
     private final MutableLiveData<String> targetLanguageCode = new MutableLiveData<>();
@@ -29,6 +31,7 @@ public class BridgeViewModel extends AndroidViewModel {
     public BridgeViewModel(@NonNull Application application) {
         super(application);
         this.preferences = new BridgePreferences(application);
+        this.cloudSyncRepository = new CloudSyncRepository(application);
         loadInitialState();
     }
 
@@ -84,6 +87,7 @@ public class BridgeViewModel extends AndroidViewModel {
         }
         preferences.setSourceLanguageCode(code);
         sourceLanguageCode.setValue(code);
+        cloudSyncRepository.syncPreferencesIfSignedIn();
     }
 
     public void setTargetLanguage(String code) {
@@ -100,6 +104,7 @@ public class BridgeViewModel extends AndroidViewModel {
         }
         preferences.setTargetLanguageCode(code);
         targetLanguageCode.setValue(code);
+        cloudSyncRepository.syncPreferencesIfSignedIn();
     }
 
     public boolean swapLanguages() {
@@ -107,6 +112,7 @@ public class BridgeViewModel extends AndroidViewModel {
         if (swapped) {
             sourceLanguageCode.setValue(preferences.getSourceLanguageCode());
             targetLanguageCode.setValue(preferences.getTargetLanguageCode());
+            cloudSyncRepository.syncPreferencesIfSignedIn();
         }
         return swapped;
     }
@@ -114,11 +120,13 @@ public class BridgeViewModel extends AndroidViewModel {
     public void setThemeMode(int mode) {
         preferences.setThemeMode(mode);
         themeMode.setValue(mode);
+        cloudSyncRepository.syncPreferencesIfSignedIn();
     }
 
     public void setFontScale(float scale) {
         preferences.setFontScale(scale);
         fontScale.setValue(scale);
+        cloudSyncRepository.syncPreferencesIfSignedIn();
     }
 
     public boolean isOnboardingDone() {

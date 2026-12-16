@@ -1,0 +1,273 @@
+{
+  "entities": {
+    "UserSyncProfile": {
+      "title": "UserSyncProfile",
+      "description": "Authenticated user's profile and synced BRIDGE language/accessibility preferences. Stored privately under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address from Google Sign-In (PII restricted to owner)."
+        },
+        "sourceLanguage": {
+          "type": "string",
+          "description": "Default source language BCP-47 code or auto."
+        },
+        "targetLanguage": {
+          "type": "string",
+          "description": "Default target language BCP-47 code."
+        },
+        "themeMode": {
+          "type": "integer",
+          "description": "App theme mode (0=System, 1=Dark, 2=Light)."
+        },
+        "fontScale": {
+          "type": "number",
+          "description": "Accessibility reading text scale (1.0, 1.15, or 1.3)."
+        },
+        "autoSyncEnabled": {
+          "type": "boolean",
+          "description": "Whether automatic cloud sync is enabled while signed in."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "sourceLanguage",
+        "targetLanguage",
+        "themeMode",
+        "fontScale",
+        "autoSyncEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudTranslationRecord": {
+      "title": "CloudTranslationRecord",
+      "description": "Synced translation history and favorite phrase belonging to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "sourceText": {
+          "type": "string",
+          "description": "Original input text."
+        },
+        "translatedText": {
+          "type": "string",
+          "description": "Translated output text."
+        },
+        "sourceLanguage": {
+          "type": "string",
+          "description": "Resolved source language code."
+        },
+        "targetLanguage": {
+          "type": "string",
+          "description": "Target language code."
+        },
+        "translationEngine": {
+          "type": "string",
+          "description": "Translation engine badge (e.g., Offline ML Kit, Gemini AI Assist)."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the translation is starred as a favorite."
+        },
+        "clientCreatedAt": {
+          "type": "integer",
+          "description": "Original client epoch milliseconds when the translation was created."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "sourceText",
+        "translatedText",
+        "sourceLanguage",
+        "targetLanguage",
+        "translationEngine",
+        "favorite",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudConversationSession": {
+      "title": "CloudConversationSession",
+      "description": "Synced text-only Live Conversation session header.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "speakerALang": {
+          "type": "string",
+          "description": "Language code for Speaker A."
+        },
+        "speakerBLang": {
+          "type": "string",
+          "description": "Language code for Speaker B."
+        },
+        "title": {
+          "type": "string",
+          "description": "Session display title."
+        },
+        "clientCreatedAt": {
+          "type": "integer",
+          "description": "Original client creation epoch milliseconds."
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Latest client update epoch milliseconds."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of text turns in the session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "speakerALang",
+        "speakerBLang",
+        "title",
+        "clientCreatedAt",
+        "clientUpdatedAt",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudConversationMessage": {
+      "title": "CloudConversationMessage",
+      "description": "Individual translated turn inside a synced Live Conversation session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Denormalized Firebase Auth UID of the owner."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent CloudConversationSession document ID."
+        },
+        "speakerRole": {
+          "type": "integer",
+          "description": "Speaker identifier (1=Speaker A, 2=Speaker B)."
+        },
+        "sourceLanguage": {
+          "type": "string",
+          "description": "Source language code."
+        },
+        "targetLanguage": {
+          "type": "string",
+          "description": "Target language code."
+        },
+        "originalText": {
+          "type": "string",
+          "description": "Recognized or typed source utterance."
+        },
+        "translatedText": {
+          "type": "string",
+          "description": "Translated utterance."
+        },
+        "engineUsed": {
+          "type": "string",
+          "description": "Translation engine name."
+        },
+        "clientCreatedAt": {
+          "type": "integer",
+          "description": "Original client creation epoch milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "speakerRole",
+        "sourceLanguage",
+        "targetLanguage",
+        "originalText",
+        "translatedText",
+        "engineUsed",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserSyncProfile"
+      },
+      "description": "Private user sync profile and language/accessibility preferences."
+    },
+    "/users/{userId}/translations/{translationId}": {
+      "schema": {
+        "$ref": "#/entities/CloudTranslationRecord"
+      },
+      "description": "User-scoped translation history and starred favorites backup."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/CloudConversationSession"
+      },
+      "description": "User-scoped text-only Live Conversation session headers."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/CloudConversationMessage"
+      },
+      "description": "User-scoped message turns nested under a Live Conversation session."
+    }
+  }
+}

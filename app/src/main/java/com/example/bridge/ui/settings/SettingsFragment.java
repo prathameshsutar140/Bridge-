@@ -15,18 +15,20 @@ import com.example.R;
 import com.example.bridge.data.model.LanguageItem;
 import com.example.bridge.data.preferences.BridgePreferences;
 import com.example.bridge.data.registry.LanguageRegistry;
+import com.example.bridge.ui.cloud.CloudSyncViewModel;
 import com.example.bridge.ui.common.BridgeViewModel;
 import com.example.bridge.ui.languages.LanguagePickerBottomSheet;
 import com.example.databinding.FragmentSettingsBinding;
 
 /**
- * Settings screen controlling Dark/Light/System Default theme, default languages,
- * accessibility reading font size, privacy information, and onboarding replay.
+ * Settings screen controlling Cloud Sync & Google Sign-In, Dark/Light/System theme,
+ * default languages, accessibility reading font size, privacy information, and onboarding replay.
  */
 public class SettingsFragment extends Fragment {
 
     private FragmentSettingsBinding binding;
     private BridgeViewModel viewModel;
+    private CloudSyncViewModel cloudSyncViewModel;
     private boolean ignoreToggleEvents = false;
 
     @Nullable
@@ -43,6 +45,7 @@ public class SettingsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(BridgeViewModel.class);
+        cloudSyncViewModel = new ViewModelProvider(requireActivity()).get(CloudSyncViewModel.class);
 
         setupLanguageResultListener();
         observeSettings();
@@ -68,6 +71,22 @@ public class SettingsFragment extends Fragment {
     }
 
     private void observeSettings() {
+        cloudSyncViewModel.getUiState().observe(getViewLifecycleOwner(), state -> {
+            if (state == null || binding == null) {
+                return;
+            }
+            if (state.signedIn) {
+                binding.tvSettingsCloudTitle.setText(state.displayName);
+                String desc = (state.email != null && !state.email.isEmpty())
+                        ? state.email + " • " + getString(R.string.cloud_last_sync_format, state.lastSyncLabel)
+                        : getString(R.string.settings_cloud_manage_desc);
+                binding.tvSettingsCloudDesc.setText(desc);
+            } else {
+                binding.tvSettingsCloudTitle.setText(R.string.settings_cloud_signed_out_title);
+                binding.tvSettingsCloudDesc.setText(R.string.settings_cloud_signed_out_desc);
+            }
+        });
+
         viewModel.getThemeMode().observe(getViewLifecycleOwner(), mode -> {
             ignoreToggleEvents = true;
             if (mode == BridgePreferences.THEME_DARK) {
@@ -111,6 +130,9 @@ public class SettingsFragment extends Fragment {
     }
 
     private void setupListeners() {
+        binding.rowSettingsCloudSync.setOnClickListener(v ->
+                Navigation.findNavController(requireView()).navigate(R.id.cloudSyncFragment));
+
         binding.toggleGroupTheme.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
             if (!isChecked || ignoreToggleEvents) {
                 return;

@@ -269,6 +269,29 @@
     <string name="settings_ai_assist_desc">Display optional online AI explanations and reply suggestions on translation results</string>
     <string name="cd_ai_close">Close AI Assist</string>
 
+    <!-- Phase 7: Cloud Backup, Sync & Google Sign-In -->
+    <string name="cloud_title">Cloud Backup &amp; Sync</string>
+    <string name="cloud_subtitle">Securely back up your translation history, favorites, saved conversations, and language preferences across devices.</string>
+    <string name="cloud_sign_in_google">Sign in with Google</string>
+    <string name="cloud_sign_out">Sign Out</string>
+    <string name="cloud_sync_now">Sync Now</string>
+    <string name="cloud_syncing">Syncing…</string>
+    <string name="cloud_signed_out_title">Local-Only Mode Active</string>
+    <string name="cloud_signed_out_desc">Core offline ML Kit translation, Voice, Camera OCR, and local Room history work without an account. Sign in with Google anytime to enable encrypted cloud backup.</string>
+    <string name="cloud_connected_badge">Cloud Connected</string>
+    <string name="cloud_auto_sync_title">Auto-Sync When Signed In</string>
+    <string name="cloud_auto_sync_desc">Automatically sync new translations, favorites, conversations, and preferences to Cloud Firestore</string>
+    <string name="cloud_stat_local">Local History</string>
+    <string name="cloud_stat_translations">Cloud History</string>
+    <string name="cloud_stat_conversations">Cloud Chats</string>
+    <string name="cloud_last_sync_format">Last synced: %1$s</string>
+    <string name="cloud_home_pill_off">Cloud: Local Only</string>
+    <string name="cloud_home_pill_on">Synced • %1$s</string>
+    <string name="settings_cloud_section">Cloud Account &amp; Sync</string>
+    <string name="settings_cloud_signed_out_title">Sign in with Google</string>
+    <string name="settings_cloud_signed_out_desc">Back up history, favorites, and conversations to Cloud Firestore</string>
+    <string name="settings_cloud_manage_desc">Tap to manage Cloud Sync, Auto-Sync, or Sign Out</string>
+
     <!-- Accessibility Content Descriptions -->
     <string name="cd_back">Navigate back</string>
     <string name="cd_bridge_logo">BRIDGE logo</string>
@@ -277,4 +300,5 @@
     <string name="cd_settings">Open settings</string>
     <string name="cd_delete_item">Delete translation</string>
     <string name="cd_toggle_favorite">Toggle favorite</string>
+    <string name="cd_cloud_sync">Open Cloud Backup and Sync</string>
 </resources>

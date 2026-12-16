@@ -22,6 +22,12 @@ import com.example.bridge.speech.SpeechLocaleMapper;
 import com.example.bridge.speech.SpeechRecognitionHelper;
 import com.example.bridge.translator.TranslationError;
 import com.example.bridge.translator.TranslationResult;
+import com.example.bridge.cloud.CloudSyncRepository;
+import com.example.bridge.cloud.FirestoreErrorHandler;
+import com.example.bridge.cloud.model.CloudConversationMessage;
+import com.example.bridge.cloud.model.CloudConversationSession;
+import com.example.bridge.cloud.model.CloudTranslationRecord;
+import com.example.bridge.cloud.model.UserSyncProfile;
 import com.google.firebase.ai.type.QuotaExceededException;
 import com.google.firebase.ai.type.ServerException;
 
@@ -33,7 +39,7 @@ import java.util.concurrent.TimeoutException;
 
 /**
  * Unit tests for BRIDGE LanguageRegistry, capability metadata, Translation models,
- * Room entities, and database migration metadata.
+ * Room entities, database migration metadata, AI Logic helpers, and Cloud Sync models.
  */
 public class BridgeUnitTest {
 
@@ -294,5 +300,55 @@ public class BridgeUnitTest {
                 new ServerException("403 App Check token rejected", null)));
         assertFalse(FirebaseAiRepository.isTransientError(
                 new ServerException("400 Invalid thinking level", null)));
+    }
+
+    @Test
+    public void cloudDocIdsAreDeterministicAndRulesCompliant() {
+        long now = 1700000020000L;
+        TranslationHistoryEntity tr = new TranslationHistoryEntity(
+                "Hello world", "Hola mundo", "en", "es", "ML Kit On-Device", now, true);
+        String id1 = CloudSyncRepository.buildTranslationDocId(tr);
+        String id2 = CloudSyncRepository.buildTranslationDocId(tr);
+        assertNotNull(id1);
+        assertEquals(id1, id2);
+        assertTrue(id1.matches("^tr_[a-zA-Z0-9_\\-]+$"));
+
+        ConversationEntity conv = new ConversationEntity("en", "hi", "Chat", now, now);
+        String convId = CloudSyncRepository.buildConversationDocId(conv);
+        assertNotNull(convId);
+        assertTrue(convId.matches("^conv_[a-zA-Z0-9_\\-]+$"));
+
+        ConversationMessageEntity msg = new ConversationMessageEntity(
+                1L, 1, "en", "hi", "Hello", "नमस्ते", "Offline ML Kit", now);
+        String msgId = CloudSyncRepository.buildMessageDocId(msg);
+        assertNotNull(msgId);
+        assertTrue(msgId.matches("^msg_[a-zA-Z0-9_\\-]+$"));
+    }
+
+    @Test
+    public void cloudPojoDefaultsAndFriendlyErrorsAreSafe() {
+        UserSyncProfile profile = new UserSyncProfile();
+        assertEquals("", profile.getUserId());
+        assertTrue(profile.isAutoSyncEnabled());
+
+        CloudTranslationRecord rec = new CloudTranslationRecord();
+        assertFalse(rec.isFavorite());
+
+        CloudConversationSession session = new CloudConversationSession();
+        assertEquals(0, session.getMessageCount());
+
+        CloudConversationMessage msg = new CloudConversationMessage();
+        assertEquals(1, msg.getSpeakerRole());
+
+        String nullMsg = FirestoreErrorHandler.toFriendlyMessage(null);
+        assertTrue(nullMsg.toLowerCase().contains("local data remains safe"));
+
+        String quotaMsg = FirestoreErrorHandler.toFriendlyMessage(
+                new IllegalStateException("Quota exceeded for free tier"));
+        assertTrue(quotaMsg.toLowerCase().contains("quota"));
+
+        String blankMsg = FirestoreErrorHandler.toFriendlyMessage(
+                new IllegalStateException("   "));
+        assertTrue(blankMsg.toLowerCase().contains("local data remains safe"));
     }
 }

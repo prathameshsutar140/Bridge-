@@ -25,6 +25,9 @@ public class BridgePreferences {
     private static final String KEY_SAVE_CONVERSATION_HISTORY = "save_conversation_history";
     private static final String KEY_AUTO_SPEAK_VOICE = "auto_speak_voice_result";
     private static final String KEY_AI_ASSIST_ENABLED = "ai_assist_enabled";
+    private static final String KEY_AUTO_CLOUD_SYNC = "auto_cloud_sync_enabled";
+    private static final String KEY_LAST_CLOUD_SYNC_MS = "last_cloud_sync_ms";
+    private static final String KEY_LAST_CLOUD_SYNC_STATUS = "last_cloud_sync_status";
 
     public static final int THEME_SYSTEM = 0;
     public static final int THEME_DARK = 1;
@@ -163,5 +166,29 @@ public class BridgePreferences {
 
     public void setAiAssistEnabled(boolean enabled) {
         prefs.edit().putBoolean(KEY_AI_ASSIST_ENABLED, enabled).apply();
+    }
+
+    public boolean isAutoCloudSyncEnabled() {
+        return prefs.getBoolean(KEY_AUTO_CLOUD_SYNC, true);
+    }
+
+    public void setAutoCloudSyncEnabled(boolean enabled) {
+        prefs.edit().putBoolean(KEY_AUTO_CLOUD_SYNC, enabled).apply();
+    }
+
+    public long getLastCloudSyncMillis() {
+        return prefs.getLong(KEY_LAST_CLOUD_SYNC_MS, 0L);
+    }
+
+    public void setLastCloudSyncMillis(long millis) {
+        prefs.edit().putLong(KEY_LAST_CLOUD_SYNC_MS, millis).apply();
+    }
+
+    public String getLastCloudSyncStatus() {
+        return prefs.getString(KEY_LAST_CLOUD_SYNC_STATUS, "");
+    }
+
+    public void setLastCloudSyncStatus(String status) {
+        prefs.edit().putString(KEY_LAST_CLOUD_SYNC_STATUS, status != null ? status : "").apply();
     }
 }

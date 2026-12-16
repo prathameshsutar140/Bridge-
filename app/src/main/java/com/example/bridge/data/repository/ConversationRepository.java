@@ -6,6 +6,7 @@ import android.os.Looper;
 
 import androidx.lifecycle.LiveData;
 
+import com.example.bridge.cloud.CloudSyncRepository;
 import com.example.bridge.data.local.BridgeDatabase;
 import com.example.bridge.data.local.ConversationDao;
 import com.example.bridge.data.local.ConversationEntity;
@@ -16,7 +17,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Repository for optional text-only Live Conversation sessions stored in Room.
+ * Repository for optional text-only Live Conversation sessions stored in Room
+ * with optional authenticated Cloud Firestore sync.
  */
 public class ConversationRepository {
 
@@ -33,11 +35,13 @@ public class ConversationRepository {
     }
 
     private final ConversationDao dao;
+    private final CloudSyncRepository cloudSyncRepository;
     private final ExecutorService executorService;
     private final Handler mainHandler;
 
     public ConversationRepository(Context context) {
         this.dao = BridgeDatabase.getInstance(context).conversationDao();
+        this.cloudSyncRepository = new CloudSyncRepository(context);
         this.executorService = Executors.newSingleThreadExecutor();
         this.mainHandler = new Handler(Looper.getMainLooper());
     }
@@ -53,8 +57,11 @@ public class ConversationRepository {
             SessionCreatedCallback callback) {
         long now = System.currentTimeMillis();
         executorService.execute(() -> {
-            long id = dao.insertConversation(
-                    new ConversationEntity(speakerALang, speakerBLang, title, now, now));
+            ConversationEntity entity =
+                    new ConversationEntity(speakerALang, speakerBLang, title, now, now);
+            long id = dao.insertConversation(entity);
+            entity.setId(id);
+            cloudSyncRepository.syncConversationSessionIfSignedIn(entity, null);
             if (callback != null) {
                 mainHandler.post(() -> callback.onCreated(id));
             }
@@ -84,6 +91,9 @@ public class ConversationRepository {
                     now
             ));
             dao.updateConversationHeader(conversationId, sessionTitle, now);
+            ConversationEntity header = dao.getConversationByIdSync(conversationId);
+            List<ConversationMessageEntity> msgs = dao.getMessagesForConversationSync(conversationId);
+            cloudSyncRepository.syncConversationSessionIfSignedIn(header, msgs);
             if (callback != null) {
                 mainHandler.post(() -> callback.onSaved(messageId));
             }
@@ -110,10 +120,20 @@ public class ConversationRepository {
     }
 
     public void deleteConversation(long conversationId) {
-        executorService.execute(() -> dao.deleteConversationById(conversationId));
+        executorService.execute(() -> {
+            ConversationEntity existing = dao.getConversationByIdSync(conversationId);
+            dao.deleteConversationById(conversationId);
+            cloudSyncRepository.syncConversationDeleteIfSignedIn(existing);
+        });
     }
 
     public void clearAllConversations() {
-        executorService.execute(dao::deleteAllConversations);
+        executorService.execute(() -> {
+            List<ConversationEntity> all = dao.getAllConversationsSync();
+            dao.deleteAllConversations();
+            for (ConversationEntity entity : all) {
+                cloudSyncRepository.syncConversationDeleteIfSignedIn(entity);
+            }
+        });
     }
 }

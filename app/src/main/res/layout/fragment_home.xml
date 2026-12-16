@@ -69,33 +69,80 @@
                     app:tint="?attr/bridgeTextPrimary" />
             </LinearLayout>
 
-            <!-- Connectivity / Offline Status Pill -->
+            <!-- Connectivity & Cloud Sync Status Pills -->
             <LinearLayout
-                android:id="@+id/layoutStatusBadge"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_pill_surface"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp">
+                android:orientation="horizontal">
 
-                <View
-                    android:id="@+id/viewStatusDot"
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:background="@drawable/bg_cyan_violet_gradient" />
+                <LinearLayout
+                    android:id="@+id/layoutStatusBadge"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_surface"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp">
 
-                <TextView
-                    android:id="@+id/tvNetworkStatus"
+                    <View
+                        android:id="@+id/viewStatusDot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_cyan_violet_gradient" />
+
+                    <TextView
+                        android:id="@+id/tvNetworkStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/home_status_online"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                        android:textColor="?attr/bridgeTextPrimary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnHomeCloudSync"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="@string/home_status_online"
-                    android:textAppearance="@style/TextAppearance.BRIDGE.Label"
-                    android:textColor="?attr/bridgeTextPrimary"
-                    android:textSize="12sp" />
+                    android:background="@drawable/bg_pill_surface"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_cloud_sync"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:id="@+id/ivHomeCloudIcon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cloud_sync"
+                        app:tint="?attr/bridgeTextSecondary" />
+
+                    <TextView
+                        android:id="@+id/tvHomeCloudStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/cloud_home_pill_off"
+                        android:textAppearance="@style/TextAppearance.BRIDGE.Label"
+                        android:textColor="?attr/bridgeTextSecondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Hero Banner Card -->

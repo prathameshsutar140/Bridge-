@@ -117,12 +117,17 @@ dependencies {
   implementation(libs.mlkit.text.recognition.japanese)
   implementation(libs.mlkit.text.recognition.korean)
 
-  // Phase 6: Firebase AI Logic & App Check (versions managed by Firebase BoM)
+  // Phase 6 & 7: Firebase AI Logic, App Check, Firestore, Auth & Credential Manager (versions managed by Firebase BoM)
   implementation(platform(libs.firebase.bom))
   implementation(libs.firebase.ai)
   implementation(libs.firebase.appcheck.recaptcha)
   implementation(libs.firebase.appcheck.debug)
   implementation(libs.reactive.streams)
+  implementation(libs.firebase.firestore)
+  implementation(libs.firebase.auth)
+  implementation(libs.androidx.credentials)
+  implementation(libs.androidx.credentials.play.services)
+  implementation(libs.googleid)
 
   testImplementation(libs.junit)
   testImplementation(libs.androidx.core)

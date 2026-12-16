@@ -1,0 +1,250 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 4.1: Global Safety Net (Default Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HARDENED PRIMITIVES ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidLangCode(code) {
+      return code is string && code.size() >= 2 && code.size() <= 16;
+    }
+
+    // --- ENTITY VALIDATION HELPERS ---
+    function isValidUserSyncProfile(data, userId) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+             (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 254)) &&
+             isValidLangCode(data.sourceLanguage) &&
+             isValidLangCode(data.targetLanguage) &&
+             data.themeMode is int && data.themeMode >= 0 && data.themeMode <= 2 &&
+             data.fontScale is number && data.fontScale >= 0.85 && data.fontScale <= 1.5 &&
+             data.autoSyncEnabled is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTranslationRecord(data, userId) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.sourceText is string && data.sourceText.size() >= 1 && data.sourceText.size() <= 5000 &&
+             data.translatedText is string && data.translatedText.size() >= 1 && data.translatedText.size() <= 5000 &&
+             isValidLangCode(data.sourceLanguage) &&
+             isValidLangCode(data.targetLanguage) &&
+             data.translationEngine is string && data.translationEngine.size() >= 1 && data.translationEngine.size() <= 64 &&
+             data.favorite is bool &&
+             data.clientCreatedAt is int && data.clientCreatedAt >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidConversationSession(data, userId) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isValidLangCode(data.speakerALang) &&
+             isValidLangCode(data.speakerBLang) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.clientCreatedAt is int && data.clientCreatedAt >= 0 &&
+             data.clientUpdatedAt is int && data.clientUpdatedAt >= 0 &&
+             data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 5000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidConversationMessage(data, userId, conversationId) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.conversationId is string &&
+             data.conversationId == conversationId &&
+             data.conversationId.size() >= 1 && data.conversationId.size() <= 128 &&
+             data.speakerRole is int && (data.speakerRole == 1 || data.speakerRole == 2) &&
+             isValidLangCode(data.sourceLanguage) &&
+             isValidLangCode(data.targetLanguage) &&
+             data.originalText is string && data.originalText.size() >= 1 && data.originalText.size() <= 3000 &&
+             data.translatedText is string && data.translatedText.size() >= 1 && data.translatedText.size() <= 3000 &&
+             data.engineUsed is string && data.engineUsed.size() >= 1 && data.engineUsed.size() <= 64 &&
+             data.clientCreatedAt is int && data.clientCreatedAt >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- 1. USER SYNC PROFILE (/users/{userId}) ---
+    match /users/{userId} {
+      // PII (email) strictly restricted to owner; no list scraping across users
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'sourceLanguage', 'targetLanguage',
+                         'themeMode', 'fontScale', 'autoSyncEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'sourceLanguage', 'targetLanguage',
+                         'themeMode', 'fontScale', 'autoSyncEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserSyncProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserSyncProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'sourceLanguage', 'targetLanguage',
+                         'themeMode', 'fontScale', 'autoSyncEnabled', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // --- 2. TRANSLATION HISTORY & FAVORITES (/users/{userId}/translations/{translationId}) ---
+      match /translations/{translationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(translationId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(translationId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'sourceText', 'translatedText', 'sourceLanguage',
+                           'targetLanguage', 'translationEngine', 'favorite',
+                           'clientCreatedAt', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'sourceText', 'translatedText', 'sourceLanguage',
+                           'targetLanguage', 'translationEngine', 'favorite',
+                           'clientCreatedAt', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTranslationRecord(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(translationId) &&
+                         isValidTranslationRecord(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().clientCreatedAt == existing().clientCreatedAt &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action A: Toggle favorite status
+                           incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+                           // Action B: Full record re-sync / metadata update
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'sourceText', 'translatedText', 'sourceLanguage',
+                             'targetLanguage', 'translationEngine', 'favorite', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(translationId);
+      }
+
+      // --- 3. CONVERSATION SESSIONS (/users/{userId}/conversations/{conversationId}) ---
+      match /conversations/{conversationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(conversationId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(conversationId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'speakerALang', 'speakerBLang', 'title',
+                           'clientCreatedAt', 'clientUpdatedAt', 'messageCount',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'speakerALang', 'speakerBLang', 'title',
+                           'clientCreatedAt', 'clientUpdatedAt', 'messageCount',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidConversationSession(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(conversationId) &&
+                         isValidConversationSession(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().clientCreatedAt == existing().clientCreatedAt &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'speakerALang', 'speakerBLang', 'title',
+                           'clientUpdatedAt', 'messageCount', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(conversationId);
+
+        // --- 4. CONVERSATION MESSAGES (/users/{userId}/conversations/{conversationId}/messages/{messageId}) ---
+        match /messages/{messageId} {
+          allow get: if isOwner(userId) && isValidId(userId) && isValidId(conversationId) && isValidId(messageId);
+          allow list: if isOwner(userId) && isValidId(userId) && isValidId(conversationId);
+
+          allow create: if isOwner(userId) &&
+                           isValidId(userId) &&
+                           isValidId(conversationId) &&
+                           isValidId(messageId) &&
+                           incoming().keys().hasAll([
+                             'userId', 'conversationId', 'speakerRole', 'sourceLanguage',
+                             'targetLanguage', 'originalText', 'translatedText', 'engineUsed',
+                             'clientCreatedAt', 'createdAt', 'updatedAt'
+                           ]) &&
+                           incoming().keys().hasOnly([
+                             'userId', 'conversationId', 'speakerRole', 'sourceLanguage',
+                             'targetLanguage', 'originalText', 'translatedText', 'engineUsed',
+                             'clientCreatedAt', 'createdAt', 'updatedAt'
+                           ]) &&
+                           isValidConversationMessage(incoming(), userId, conversationId) &&
+                           existsAfter(/databases/$(database)/documents/users/$(userId)/conversations/$(conversationId));
+
+          allow update: if isOwner(userId) &&
+                           isValidId(userId) &&
+                           isValidId(conversationId) &&
+                           isValidId(messageId) &&
+                           isValidConversationMessage(incoming(), userId, conversationId) &&
+                           incoming().userId == existing().userId &&
+                           incoming().conversationId == existing().conversationId &&
+                           incoming().clientCreatedAt == existing().clientCreatedAt &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'originalText', 'translatedText', 'engineUsed', 'updatedAt'
+                           ]);
+
+          allow delete: if isOwner(userId) && isValidId(userId) && isValidId(conversationId) && isValidId(messageId);
+        }
+      }
+    }
+  }
+}

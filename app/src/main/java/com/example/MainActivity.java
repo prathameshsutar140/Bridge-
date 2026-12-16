@@ -10,17 +10,20 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.example.bridge.ai.AppCheckHelper;
+import com.example.bridge.cloud.GoogleAuthManager;
 import com.example.bridge.data.preferences.BridgePreferences;
+import com.example.bridge.ui.cloud.CloudSyncViewModel;
 import com.example.databinding.ActivityMainBinding;
 
 /**
- * Single-activity host for BRIDGE Phase 1 navigation, edge-to-edge system insets,
- * and accessibility font scaling.
+ * Single-activity host for BRIDGE navigation, edge-to-edge system insets,
+ * App Check bootstrap, silent Google credential restoration, and accessibility font scaling.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -46,6 +49,11 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        new ViewModelProvider(this).get(CloudSyncViewModel.class);
+        if (!GoogleAuthManager.isSignedIn()) {
+            GoogleAuthManager.attemptAutoSignIn(this, null);
+        }
 
         applySystemBarInsets();
         setupNavigation();

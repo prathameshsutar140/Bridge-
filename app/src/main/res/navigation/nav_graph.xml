@@ -74,4 +74,9 @@
             app:argType="string" />
     </fragment>
 
+    <fragment
+        android:id="@+id/cloudSyncFragment"
+        android:name="com.example.bridge.ui.cloud.CloudSyncFragment"
+        android:label="@string/cloud_title" />
+
 </navigation>
