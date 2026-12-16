@@ -7,6 +7,8 @@ import static org.junit.Assert.assertTrue;
 
 import android.speech.SpeechRecognizer;
 
+import com.example.bridge.ai.AiAssistResult;
+import com.example.bridge.ai.PlaceholderAiRepository;
 import com.example.bridge.data.local.BridgeDatabase;
 import com.example.bridge.data.local.ConversationEntity;
 import com.example.bridge.data.local.ConversationMessageEntity;
@@ -247,5 +249,29 @@ public class BridgeUnitTest {
                 ImageQualityAnalyzer.evaluateMetrics(1080, 1920, 120.0, 5.0);
         assertTrue(blurry.isPoorQuality());
         assertTrue(blurry.getWarningMessage().contains("blurry"));
+    }
+
+    @Test
+    public void placeholderAiTranslationPreviewIncludesAllLabeledFields() {
+        AiAssistResult result = PlaceholderAiRepository.buildSampleTranslationPreview(
+                "Break a leg", "शुभकामनाएं", "English", "Hindi");
+        assertTrue(result.isSamplePreview());
+        assertTrue(result.getNaturalTranslation().contains("[Sample Preview]"));
+        assertTrue(result.getFormalAlternative().contains("[Sample Preview]"));
+        assertTrue(result.getInformalAlternative().contains("[Sample Preview]"));
+        assertTrue(result.getIdiomExplanation().contains("[Sample Preview]"));
+        assertTrue(result.getCulturalContext().contains("[Sample Preview]"));
+        assertFalse(result.getConversationSuggestions().isEmpty());
+    }
+
+    @Test
+    public void placeholderAiConversationPreviewBuildsReplySuggestions() {
+        AiAssistResult result = PlaceholderAiRepository.buildSampleConversationPreview(
+                "Where is the bus stop?", "English", "Japanese");
+        assertTrue(result.isSamplePreview());
+        assertTrue(result.getNaturalTranslation().contains("[Sample Preview]"));
+        assertTrue(result.getNaturalTranslation().contains("English"));
+        assertTrue(result.getNaturalTranslation().contains("Japanese"));
+        assertTrue(result.getConversationSuggestions().size() >= 3);
     }
 }

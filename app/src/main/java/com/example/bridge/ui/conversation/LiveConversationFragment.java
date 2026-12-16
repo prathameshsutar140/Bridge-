@@ -25,10 +25,12 @@ import com.example.R;
 import com.example.bridge.data.local.ConversationEntity;
 import com.example.bridge.data.local.ConversationMessageEntity;
 import com.example.bridge.data.model.LanguageItem;
+import com.example.bridge.data.preferences.BridgePreferences;
 import com.example.bridge.data.registry.LanguageRegistry;
 import com.example.bridge.speech.SpeechLocaleMapper;
 import com.example.bridge.speech.SpeechRecognitionHelper;
 import com.example.bridge.speech.TtsHelper;
+import com.example.bridge.ui.ai.AiAssistBottomSheet;
 import com.example.bridge.ui.languages.LanguagePickerBottomSheet;
 import com.example.databinding.FragmentLiveConversationBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -85,8 +87,18 @@ public class LiveConversationFragment extends Fragment implements ConversationAd
         binding.rvConversationMessages.setAdapter(adapter);
 
         setupLanguagePickerListener();
+        setupAiSuggestionListener();
         observeViewModel();
         setupListeners();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (binding != null) {
+            boolean aiEnabled = new BridgePreferences(requireContext()).isAiAssistEnabled();
+            binding.btnConvAiSuggest.setVisibility(aiEnabled ? View.VISIBLE : View.GONE);
+        }
     }
 
     @Override
@@ -113,6 +125,19 @@ public class LiveConversationFragment extends Fragment implements ConversationAd
                         } else {
                             viewModel.setSpeakerBLang(code);
                         }
+                    }
+                }
+        );
+    }
+
+    private void setupAiSuggestionListener() {
+        getChildFragmentManager().setFragmentResultListener(
+                AiAssistBottomSheet.REQUEST_KEY,
+                getViewLifecycleOwner(),
+                (requestKey, result) -> {
+                    String suggestion = result.getString(AiAssistBottomSheet.RESULT_SUGGESTION_TEXT);
+                    if (suggestion != null && !suggestion.trim().isEmpty()) {
+                        submitAndSpeakTurn(ConversationMessageEntity.SPEAKER_A, suggestion.trim());
                     }
                 }
         );
@@ -215,6 +240,19 @@ public class LiveConversationFragment extends Fragment implements ConversationAd
         });
 
         binding.btnConvSaved.setOnClickListener(v -> openSavedSessionsDialog());
+
+        binding.btnConvAiSuggest.setOnClickListener(v -> {
+            List<ConversationUiMessage> current = viewModel.getMessages().getValue();
+            String latestText = "";
+            if (current != null && !current.isEmpty()) {
+                latestText = current.get(current.size() - 1).getOriginalText();
+            }
+            AiAssistBottomSheet.newConversationInstance(
+                    latestText,
+                    viewModel.getSpeakerACode(),
+                    viewModel.getSpeakerBCode()
+            ).show(getChildFragmentManager(), "conv_ai_assist");
+        });
     }
 
     private void requestMicAndListen(int speakerRole) {

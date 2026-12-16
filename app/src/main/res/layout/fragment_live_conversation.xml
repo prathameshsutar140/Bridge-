@@ -308,6 +308,22 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Optional AI Reply Suggestions Trigger -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConvAiSuggest"
+            style="@style/Widget.BRIDGE.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/ai_suggest_reply_btn"
+            android:textColor="?attr/bridgeAccentViolet"
+            android:textSize="13sp"
+            app:icon="@drawable/ic_sparkles"
+            app:iconGravity="textStart"
+            app:iconSize="18dp"
+            app:iconTint="?attr/bridgeAccentViolet"
+            app:strokeColor="?attr/bridgeAccentViolet" />
+
         <!-- Dual Speaker Bottom Action Controls -->
         <LinearLayout
             android:layout_width="match_parent"

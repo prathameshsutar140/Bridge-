@@ -414,6 +414,21 @@
                             app:iconGravity="textTop"
                             app:iconTint="?attr/bridgeAccentViolet" />
                     </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnResultAiAssist"
+                        style="@style/Widget.BRIDGE.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/ai_assist_btn"
+                        android:textColor="?attr/bridgeAccentViolet"
+                        android:textSize="13sp"
+                        app:icon="@drawable/ic_sparkles"
+                        app:iconGravity="textStart"
+                        app:iconSize="18dp"
+                        app:iconTint="?attr/bridgeAccentViolet"
+                        app:strokeColor="?attr/bridgeAccentViolet" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

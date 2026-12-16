@@ -31,10 +31,12 @@ import androidx.navigation.Navigation;
 
 import com.example.R;
 import com.example.bridge.data.model.LanguageItem;
+import com.example.bridge.data.preferences.BridgePreferences;
 import com.example.bridge.data.registry.LanguageRegistry;
 import com.example.bridge.ocr.OcrScriptMapper;
 import com.example.bridge.speech.TtsHelper;
 import com.example.bridge.translator.TranslationResult;
+import com.example.bridge.ui.ai.AiAssistBottomSheet;
 import com.example.bridge.ui.common.BridgeViewModel;
 import com.example.bridge.ui.languages.LanguagePickerBottomSheet;
 import com.example.databinding.FragmentCameraTranslatorBinding;
@@ -105,6 +107,15 @@ public class CameraTranslatorFragment extends Fragment {
                 && ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED) {
             startLiveCamera();
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (binding != null) {
+            boolean aiEnabled = new BridgePreferences(requireContext()).isAiAssistEnabled();
+            binding.btnCameraAiAssist.setVisibility(aiEnabled ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -337,6 +348,19 @@ public class CameraTranslatorFragment extends Fragment {
             Toast.makeText(requireContext(),
                     isFav ? R.string.text_favorited : R.string.text_unfavorited,
                     Toast.LENGTH_SHORT).show();
+        });
+
+        binding.btnCameraAiAssist.setOnClickListener(v -> {
+            TranslationResult res = cameraViewModel.getResult().getValue();
+            if (res == null) {
+                return;
+            }
+            AiAssistBottomSheet.newTranslationInstance(
+                    res.getSourceText(),
+                    res.getTranslatedText(),
+                    res.getResolvedSourceCode(),
+                    res.getTargetCode()
+            ).show(getChildFragmentManager(), "camera_ai_assist");
         });
     }
 

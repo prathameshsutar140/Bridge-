@@ -24,6 +24,7 @@ public class BridgePreferences {
     private static final String KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads";
     private static final String KEY_SAVE_CONVERSATION_HISTORY = "save_conversation_history";
     private static final String KEY_AUTO_SPEAK_VOICE = "auto_speak_voice_result";
+    private static final String KEY_AI_ASSIST_ENABLED = "ai_assist_enabled";
 
     public static final int THEME_SYSTEM = 0;
     public static final int THEME_DARK = 1;
@@ -154,5 +155,13 @@ public class BridgePreferences {
 
     public void setAutoSpeakVoiceResult(boolean autoSpeak) {
         prefs.edit().putBoolean(KEY_AUTO_SPEAK_VOICE, autoSpeak).apply();
+    }
+
+    public boolean isAiAssistEnabled() {
+        return prefs.getBoolean(KEY_AI_ASSIST_ENABLED, true);
+    }
+
+    public void setAiAssistEnabled(boolean enabled) {
+        prefs.edit().putBoolean(KEY_AI_ASSIST_ENABLED, enabled).apply();
     }
 }

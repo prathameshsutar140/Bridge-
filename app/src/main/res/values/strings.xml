@@ -247,6 +247,26 @@
     <string name="camera_script_auto_note">Auto-Detect uses Latin OCR for scanning. Select Hindi/Marathi/Chinese/Japanese/Korean as Source for those scripts.</string>
     <string name="cd_camera_preview_image">Selected or captured photo preview</string>
 
+    <!-- Phase 6: Optional AI Assist -->
+    <string name="ai_assist_btn">AI Assist • Explain &amp; Tone</string>
+    <string name="ai_suggest_reply_btn">AI Replies</string>
+    <string name="ai_sheet_title">AI Assist</string>
+    <string name="ai_sample_notice">Sample Preview Mode: Gemini AI features in AI Studio Android apps require Firebase AI Logic. Responses below are clearly labeled sample previews; offline ML Kit translation works without AI.</string>
+    <string name="ai_offline_error">Cloud AI Assist requires an active internet connection. Offline ML Kit translation remains available without AI.</string>
+    <string name="ai_loading_status">Analyzing context &amp; alternatives…</string>
+    <string name="ai_section_natural">Natural Phrasing</string>
+    <string name="ai_section_tones">Formal &amp; Informal Alternatives</string>
+    <string name="ai_formal_prefix">Formal: %1$s</string>
+    <string name="ai_informal_prefix">Informal: %1$s</string>
+    <string name="ai_section_idioms">Idioms &amp; Difficult Expressions</string>
+    <string name="ai_section_culture">Cultural Context</string>
+    <string name="ai_section_suggestions">Contextual Conversation Suggestions</string>
+    <string name="ai_suggestion_copied">Copied suggestion to clipboard</string>
+    <string name="settings_ai_section">Optional Cloud AI</string>
+    <string name="settings_ai_assist_title">Show AI Assist Shortcuts</string>
+    <string name="settings_ai_assist_desc">Display optional online AI explanations and reply suggestions on translation results</string>
+    <string name="cd_ai_close">Close AI Assist</string>
+
     <!-- Accessibility Content Descriptions -->
     <string name="cd_back">Navigate back</string>
     <string name="cd_bridge_logo">BRIDGE logo</string>

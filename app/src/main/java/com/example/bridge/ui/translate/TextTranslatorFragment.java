@@ -21,11 +21,13 @@ import androidx.navigation.Navigation;
 
 import com.example.R;
 import com.example.bridge.data.model.LanguageItem;
+import com.example.bridge.data.preferences.BridgePreferences;
 import com.example.bridge.data.registry.LanguageRegistry;
 import com.example.bridge.data.repository.ModelManagerRepository;
 import com.example.bridge.speech.TtsHelper;
 import com.example.bridge.translator.MlKitTranslationEngine;
 import com.example.bridge.translator.TranslationResult;
+import com.example.bridge.ui.ai.AiAssistBottomSheet;
 import com.example.bridge.ui.common.BridgeViewModel;
 import com.example.bridge.ui.languages.LanguagePickerBottomSheet;
 import com.example.databinding.FragmentTextTranslatorBinding;
@@ -71,6 +73,10 @@ public class TextTranslatorFragment extends Fragment {
     public void onResume() {
         super.onResume();
         refreshPairOfflineBadge();
+        if (binding != null) {
+            boolean aiEnabled = new BridgePreferences(requireContext()).isAiAssistEnabled();
+            binding.btnResultAiAssist.setVisibility(aiEnabled ? View.VISIBLE : View.GONE);
+        }
     }
 
     private void setupLanguagePickerListener() {
@@ -253,6 +259,19 @@ public class TextTranslatorFragment extends Fragment {
             Toast.makeText(requireContext(),
                     isFav ? R.string.text_favorited : R.string.text_unfavorited,
                     Toast.LENGTH_SHORT).show();
+        });
+
+        binding.btnResultAiAssist.setOnClickListener(v -> {
+            TranslationResult res = translatorViewModel.getResult().getValue();
+            if (res == null) {
+                return;
+            }
+            AiAssistBottomSheet.newTranslationInstance(
+                    res.getSourceText(),
+                    res.getTranslatedText(),
+                    res.getResolvedSourceCode(),
+                    res.getTargetCode()
+            ).show(getChildFragmentManager(), "text_ai_assist");
         });
 
         binding.tvTranslateOfflineBadge.setOnClickListener(v ->
