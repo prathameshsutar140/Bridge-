@@ -6,9 +6,6 @@
   ✦ Translate text, work with downloaded language models, explore voice and camera-assisted workflows, and keep supported personal data synchronized.
 </p>
 
-> **📌 Short Description**  
-> BRIDGE is an Android language-translation and communication app that brings together text translation, voice and camera-assisted workflows, and optional cloud sync to help people connect across languages.
-
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" />
   <img alt="Language" src="https://img.shields.io/badge/Language-Java-orange?logo=openjdk&logoColor=white" />
