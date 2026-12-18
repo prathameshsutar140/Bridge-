@@ -45,7 +45,7 @@
                     android:paddingVertical="3dp"
                     android:textAppearance="@style/TextAppearance.BRIDGE.Label"
                     android:textColor="?attr/bridgeTextSecondary"
-                    android:textSize="10sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <TextView

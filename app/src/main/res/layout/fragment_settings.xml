@@ -156,7 +156,7 @@
                             android:layout_width="0dp"
                             android:layout_height="48dp"
                             android:layout_weight="1"
-                            android:text="System"
+                            android:text="@string/settings_theme_system_short"
                             android:textSize="12sp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -165,7 +165,7 @@
                             android:layout_width="0dp"
                             android:layout_height="48dp"
                             android:layout_weight="1"
-                            android:text="Dark"
+                            android:text="@string/settings_theme_dark_short"
                             android:textSize="12sp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -174,7 +174,7 @@
                             android:layout_width="0dp"
                             android:layout_height="48dp"
                             android:layout_weight="1"
-                            android:text="Light"
+                            android:text="@string/settings_theme_light_short"
                             android:textSize="12sp" />
                     </com.google.android.material.button.MaterialButtonToggleGroup>
                 </LinearLayout>
@@ -429,7 +429,8 @@
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switchSaveHistory"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/settings_save_history_title" />
                     </LinearLayout>
 
                     <View
@@ -471,7 +472,8 @@
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switchSaveConversationHistory"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/settings_save_conv_title" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -525,7 +527,8 @@
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchAiAssistEnabled"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/settings_ai_assist_title" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

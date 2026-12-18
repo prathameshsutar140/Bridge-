@@ -1,11 +1,13 @@
 package com.example.bridge.ai;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.util.Log;
 
 import com.example.BuildConfig;
+import com.example.R;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.appcheck.FirebaseAppCheck;
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory;
@@ -27,6 +29,7 @@ public final class AppCheckHelper {
     private AppCheckHelper() {
     }
 
+    @SuppressLint("ApplySharedPref")
     public static void configureAppCheck(Context context, Intent intent) {
         try {
             if (FirebaseApp.getApps(context).isEmpty()) {
@@ -55,23 +58,14 @@ public final class AppCheckHelper {
                 );
                 Log.d(TAG, "DebugAppCheckProviderFactory installed.");
             } else {
-                int resId = context.getResources().getIdentifier(
-                        RECAPTCHA_SITE_KEY_RES,
-                        "string",
-                        context.getPackageName()
-                );
-                if (resId != 0) {
-                    String siteKey = context.getString(resId);
-                    if (siteKey != null && !siteKey.trim().isEmpty()) {
-                        FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
-                                RecaptchaAppCheckProviderFactory.getInstance(siteKey)
-                        );
-                        Log.d(TAG, "RecaptchaAppCheckProviderFactory installed.");
-                    } else {
-                        Log.e(TAG, "recaptcha_site_key resource string is blank.");
-                    }
+                String siteKey = context.getString(R.string.recaptcha_site_key);
+                if (!siteKey.trim().isEmpty()) {
+                    FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
+                            RecaptchaAppCheckProviderFactory.getInstance(siteKey)
+                    );
+                    Log.d(TAG, "RecaptchaAppCheckProviderFactory installed.");
                 } else {
-                    Log.e(TAG, "recaptcha_site_key string resource not found in package.");
+                    Log.e(TAG, "recaptcha_site_key resource string is blank.");
                 }
             }
         } catch (Exception e) {

@@ -179,7 +179,7 @@ public class TextTranslatorFragment extends Fragment {
         binding.btnTranslateSwap.setOnClickListener(v -> {
             if (!sharedViewModel.swapLanguages()) {
                 Toast.makeText(requireContext(),
-                        "Switch Source from Auto-Detect before swapping.",
+                        R.string.swap_auto_warning,
                         Toast.LENGTH_SHORT).show();
             }
         });
@@ -249,8 +249,11 @@ public class TextTranslatorFragment extends Fragment {
             if (res == null) {
                 return;
             }
-            ttsHelper.speak(res.getTranslatedText(), res.getTargetCode(), reason ->
-                    Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show());
+            ttsHelper.speak(res.getTranslatedText(), res.getTargetCode(), reason -> {
+                if (isAdded()) {
+                    Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show();
+                }
+            });
         });
 
         binding.btnResultFavorite.setOnClickListener(v -> {

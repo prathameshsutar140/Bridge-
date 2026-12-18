@@ -19,6 +19,7 @@ import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.ClearCredentialException;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
 
 import com.example.R;
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
@@ -136,7 +137,9 @@ public final class GoogleAuthManager {
 
                     @Override
                     public void onError(@NonNull GetCredentialException e) {
-                        // Silent auto sign-in stays quiet on clean devices / emulators.
+                        if (e instanceof NoCredentialException) {
+                            Log.d(TAG, "No authorized Google credentials cached for silent sign-in.");
+                        }
                         if (callback != null) {
                             callback.onCancelled();
                         }
@@ -188,6 +191,9 @@ public final class GoogleAuthManager {
                         if (e instanceof GetCredentialCancellationException) {
                             Log.w(TAG, "Google Sign-In flow cancelled or dismissed: " + e.getMessage(), e);
                             callback.onCancelled();
+                        } else if (e instanceof NoCredentialException) {
+                            Log.w(TAG, "No Google credentials available on device", e);
+                            callback.onError("No Google account found on this device. Add a Google account in device Settings to enable Cloud Sync.");
                         } else {
                             Log.e(TAG, "Google Sign-In failed", e);
                             String msg = e.getLocalizedMessage();

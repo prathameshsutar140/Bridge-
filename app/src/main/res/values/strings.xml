@@ -301,4 +301,18 @@
     <string name="cd_delete_item">Delete translation</string>
     <string name="cd_toggle_favorite">Toggle favorite</string>
     <string name="cd_cloud_sync">Open Cloud Backup and Sync</string>
+
+    <!-- Phase 8: Accessibility & Localization Polish -->
+    <string name="cloud_count_zero">0</string>
+    <string name="settings_theme_system_short">System</string>
+    <string name="settings_theme_dark_short">Dark</string>
+    <string name="settings_theme_light_short">Light</string>
+    <string name="home_recent_summary_format">%1$s → %2$s • %3$d recent</string>
+    <string name="conv_msg_header_format">%1$s  •  %2$s → %3$s</string>
+    <string name="swap_auto_warning">Switch Source from Auto-Detect before swapping.</string>
+    <string name="camera_starting_preview">Starting camera preview… tap Capture again when ready.</string>
+    <string name="camera_capture_failed_format">Capture failed: %1$s</string>
+    <string name="voice_lang_unavailable_format">%1$s voice recognition is unavailable. Type text below instead.</string>
+    <string name="conv_lang_unavailable_format">%1$s speech recognition is unavailable. Use the pencil button to type instead.</string>
+    <string name="conv_open_session">Open</string>
 </resources>

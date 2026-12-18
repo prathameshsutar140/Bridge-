@@ -267,8 +267,7 @@ public class LiveConversationFragment extends Fragment implements ConversationAd
         }
         if (!SpeechLocaleMapper.isSpeechSupported(langCode)) {
             LanguageItem item = LanguageRegistry.getByCode(langCode);
-            showErrorBanner(item.getEnglishName()
-                    + " speech recognition is unavailable. Use the pencil button to type instead.");
+            showErrorBanner(getString(R.string.conv_lang_unavailable_format, item.getEnglishName()));
             return;
         }
 
@@ -406,8 +405,11 @@ public class LiveConversationFragment extends Fragment implements ConversationAd
         if (ttsHelper == null || message == null) {
             return;
         }
-        ttsHelper.speak(message.getTranslatedText(), message.getTargetLanguage(), reason ->
-                Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show());
+        ttsHelper.speak(message.getTranslatedText(), message.getTargetLanguage(), reason -> {
+            if (isAdded()) {
+                Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     @Override
@@ -459,7 +461,7 @@ public class LiveConversationFragment extends Fragment implements ConversationAd
                             ConversationEntity selected = sessions.get(index);
                             new MaterialAlertDialogBuilder(requireContext())
                                     .setTitle(titles[index])
-                                    .setPositiveButton("Open", (d, w) ->
+                                    .setPositiveButton(R.string.conv_open_session, (d, w) ->
                                             viewModel.loadSavedConversation(selected))
                                     .setNeutralButton(R.string.conv_delete_session_btn, (d, w) ->
                                             viewModel.deleteSavedConversation(selected.getId()))

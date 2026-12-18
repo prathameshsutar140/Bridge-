@@ -143,9 +143,11 @@ public class HomeFragment extends Fragment {
                 TranslationHistoryEntity latest = recent.get(0);
                 LanguageItem src = LanguageRegistry.getByCode(latest.getSourceLanguage());
                 LanguageItem tgt = LanguageRegistry.getByCode(latest.getTargetLanguage());
-                binding.tvRecentTitle.setText(
-                        src.getEnglishName() + " → " + tgt.getEnglishName()
-                                + " • " + recent.size() + " recent");
+                binding.tvRecentTitle.setText(getString(
+                        R.string.home_recent_summary_format,
+                        src.getEnglishName(),
+                        tgt.getEnglishName(),
+                        recent.size()));
                 binding.tvRecentDesc.setText(
                         latest.getSourceText() + "  →  " + latest.getTranslatedText());
             }
@@ -172,7 +174,7 @@ public class HomeFragment extends Fragment {
         binding.btnHomeSwapLanguages.setOnClickListener(v -> {
             if (!viewModel.swapLanguages()) {
                 Toast.makeText(requireContext(),
-                        "Switch Source from Auto-Detect before swapping.",
+                        R.string.swap_auto_warning,
                         Toast.LENGTH_SHORT).show();
             }
         });

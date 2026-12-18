@@ -62,13 +62,31 @@ public class MainActivity extends AppCompatActivity {
     private void applySystemBarInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.rootContainer, (view, windowInsets) -> {
             Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+            boolean navVisible = binding.bottomNavigation.getVisibility() == View.VISIBLE;
+            boolean imeVisible = windowInsets.isVisible(WindowInsetsCompat.Type.ime());
+
+            binding.bottomNavigation.setPadding(
+                    systemBars.left,
+                    0,
+                    systemBars.right,
+                    systemBars.bottom
+            );
+
+            int bottomPadding;
+            if (navVisible) {
+                int navHeight = binding.bottomNavigation.getHeight();
+                bottomPadding = imeVisible ? Math.max(0, ime.bottom - navHeight) : 0;
+            } else {
+                bottomPadding = Math.max(systemBars.bottom, ime.bottom);
+            }
+
             binding.navHostFragment.setPadding(
                     systemBars.left,
                     systemBars.top,
                     systemBars.right,
-                    0
+                    bottomPadding
             );
-            binding.bottomNavigation.setPadding(0, 0, 0, systemBars.bottom);
             return windowInsets;
         });
     }
@@ -89,6 +107,7 @@ public class MainActivity extends AppCompatActivity {
                     || id == R.id.languagePacksFragment
                     || id == R.id.settingsFragment;
             binding.bottomNavigation.setVisibility(showBottomBar ? View.VISIBLE : View.GONE);
+            ViewCompat.requestApplyInsets(binding.rootContainer);
         });
     }
 }

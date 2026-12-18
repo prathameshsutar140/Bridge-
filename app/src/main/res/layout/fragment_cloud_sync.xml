@@ -258,7 +258,7 @@
                                 android:id="@+id/tvCloudLocalCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0"
+                                android:text="@string/cloud_count_zero"
                                 android:textAppearance="@style/TextAppearance.BRIDGE.Headline"
                                 android:textColor="?attr/bridgeAccentCyan"
                                 android:textSize="20sp" />
@@ -286,7 +286,7 @@
                                 android:id="@+id/tvCloudTranslationsCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0"
+                                android:text="@string/cloud_count_zero"
                                 android:textAppearance="@style/TextAppearance.BRIDGE.Headline"
                                 android:textColor="?attr/bridgeAccentViolet"
                                 android:textSize="20sp" />
@@ -314,7 +314,7 @@
                                 android:id="@+id/tvCloudConversationsCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0"
+                                android:text="@string/cloud_count_zero"
                                 android:textAppearance="@style/TextAppearance.BRIDGE.Headline"
                                 android:textColor="?attr/bridgeAccentCyan"
                                 android:textSize="20sp" />

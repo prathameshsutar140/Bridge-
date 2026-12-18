@@ -185,7 +185,7 @@
                             android:text="@string/home_hero_badge"
                             android:textAppearance="@style/TextAppearance.BRIDGE.Label"
                             android:textColor="@color/bridge_navy_deep"
-                            android:textSize="10sp" />
+                            android:textSize="11sp" />
 
                         <TextView
                             android:layout_width="match_parent"

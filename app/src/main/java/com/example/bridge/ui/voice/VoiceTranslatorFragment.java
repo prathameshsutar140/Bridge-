@@ -277,8 +277,11 @@ public class VoiceTranslatorFragment extends Fragment {
             if (res == null) {
                 return;
             }
-            ttsHelper.speak(res.getTranslatedText(), res.getTargetCode(), reason ->
-                    Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show());
+            ttsHelper.speak(res.getTranslatedText(), res.getTargetCode(), reason -> {
+                if (isAdded()) {
+                    Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show();
+                }
+            });
         });
 
         binding.btnVoiceCopy.setOnClickListener(v -> {
@@ -343,7 +346,7 @@ public class VoiceTranslatorFragment extends Fragment {
         if (!SpeechLocaleMapper.isSpeechSupported(sourceCode)) {
             LanguageItem item = LanguageRegistry.getByCode(sourceCode);
             voiceViewModel.onSpeechError(
-                    item.getEnglishName() + " voice recognition is unavailable. Type text below instead.");
+                    getString(R.string.voice_lang_unavailable_format, item.getEnglishName()));
             return;
         }
 

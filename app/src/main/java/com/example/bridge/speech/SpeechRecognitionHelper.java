@@ -15,6 +15,10 @@ import java.util.ArrayList;
  */
 public class SpeechRecognitionHelper {
 
+    // API 31+ SpeechRecognizer error constants defined cleanly for minSdk 24 compatibility.
+    private static final int ERROR_LANGUAGE_NOT_SUPPORTED_COMPAT = 12;
+    private static final int ERROR_LANGUAGE_UNAVAILABLE_COMPAT = 13;
+
     public interface SpeechCallback {
         void onReadyForSpeech();
 
@@ -61,7 +65,7 @@ public class SpeechRecognitionHelper {
         if (localeTag == null || !SpeechLocaleMapper.isSpeechSupported(languageCode)) {
             if (callback != null) {
                 callback.onError(
-                        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
+                        ERROR_LANGUAGE_NOT_SUPPORTED_COMPAT,
                         "Please select a specific spoken language (Auto-Detect is not supported for voice input)."
                 );
             }
@@ -251,9 +255,9 @@ public class SpeechRecognitionHelper {
                 return "Speech service returned an error. Tap Retry to try again.";
             case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
                 return "No speech detected before timeout. Tap Retry when ready to speak.";
-            case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED:
+            case ERROR_LANGUAGE_NOT_SUPPORTED_COMPAT:
                 return "This language's speech recognizer is not supported on this device.";
-            case SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE:
+            case ERROR_LANGUAGE_UNAVAILABLE_COMPAT:
                 return "Speech data for this language is not downloaded in Android Voice settings yet.";
             default:
                 return "Voice recognition could not complete (code " + errorCode + "). Tap Retry.";

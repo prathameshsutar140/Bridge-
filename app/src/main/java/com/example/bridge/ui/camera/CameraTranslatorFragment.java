@@ -253,7 +253,7 @@ public class CameraTranslatorFragment extends Fragment {
         binding.btnCameraSwap.setOnClickListener(v -> {
             if (!sharedViewModel.swapLanguages()) {
                 Toast.makeText(requireContext(),
-                        "Switch Source from Auto-Detect before swapping.",
+                        R.string.swap_auto_warning,
                         Toast.LENGTH_SHORT).show();
             }
         });
@@ -269,7 +269,7 @@ public class CameraTranslatorFragment extends Fragment {
             if (!isCameraBound || imageCapture == null) {
                 startLiveCamera();
                 Toast.makeText(requireContext(),
-                        "Starting camera preview… tap Capture again when ready.",
+                        R.string.camera_starting_preview,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -313,8 +313,11 @@ public class CameraTranslatorFragment extends Fragment {
             if (res == null) {
                 return;
             }
-            ttsHelper.speak(res.getTranslatedText(), res.getTargetCode(), reason ->
-                    Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show());
+            ttsHelper.speak(res.getTranslatedText(), res.getTargetCode(), reason -> {
+                if (isAdded()) {
+                    Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show();
+                }
+            });
         });
 
         binding.btnCameraCopy.setOnClickListener(v -> {
@@ -477,7 +480,7 @@ public class CameraTranslatorFragment extends Fragment {
                     public void onError(@NonNull ImageCaptureException exception) {
                         if (isAdded()) {
                             Toast.makeText(requireContext(),
-                                    "Capture failed: " + exception.getMessage(),
+                                    getString(R.string.camera_capture_failed_format, exception.getMessage()),
                                     Toast.LENGTH_SHORT).show();
                         }
                     }

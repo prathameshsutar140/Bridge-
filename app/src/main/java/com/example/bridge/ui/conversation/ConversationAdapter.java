@@ -7,6 +7,7 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.R;
@@ -17,6 +18,7 @@ import com.example.databinding.ItemConversationMessageBinding;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * RecyclerView adapter displaying dual-speaker conversation bubbles with original and
@@ -38,11 +40,40 @@ public class ConversationAdapter extends RecyclerView.Adapter<ConversationAdapte
     }
 
     public void submitList(List<ConversationUiMessage> items) {
+        final List<ConversationUiMessage> updated = items != null
+                ? new ArrayList<>(items)
+                : new ArrayList<>();
+        final List<ConversationUiMessage> previous = new ArrayList<>(messages);
+        DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override
+            public int getOldListSize() {
+                return previous.size();
+            }
+
+            @Override
+            public int getNewListSize() {
+                return updated.size();
+            }
+
+            @Override
+            public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
+                return previous.get(oldItemPosition).getLocalId()
+                        == updated.get(newItemPosition).getLocalId();
+            }
+
+            @Override
+            public boolean areContentsTheSame(int oldItemPosition, int newItemPosition) {
+                ConversationUiMessage o = previous.get(oldItemPosition);
+                ConversationUiMessage n = updated.get(newItemPosition);
+                return o.getSpeakerRole() == n.getSpeakerRole()
+                        && Objects.equals(o.getOriginalText(), n.getOriginalText())
+                        && Objects.equals(o.getTranslatedText(), n.getTranslatedText())
+                        && Objects.equals(o.getEngineUsed(), n.getEngineUsed());
+            }
+        });
         messages.clear();
-        if (items != null) {
-            messages.addAll(items);
-        }
-        notifyDataSetChanged();
+        messages.addAll(updated);
+        diffResult.dispatchUpdatesTo(this);
     }
 
     @NonNull
@@ -80,8 +111,11 @@ public class ConversationAdapter extends RecyclerView.Adapter<ConversationAdapte
         String speakerTitle = ctx.getString(
                 isSpeakerA ? R.string.conv_speaker_a : R.string.conv_speaker_b);
 
-        b.tvMsgHeader.setText(
-                speakerTitle + "  •  " + src.getEnglishName() + " → " + tgt.getEnglishName());
+        b.tvMsgHeader.setText(ctx.getString(
+                R.string.conv_msg_header_format,
+                speakerTitle,
+                src.getEnglishName(),
+                tgt.getEnglishName()));
         b.tvMsgHeader.setTextColor(accentColor);
         b.tvMsgEngine.setText(msg.getEngineUsed() != null ? msg.getEngineUsed() : "");
         b.tvMsgOriginal.setText(msg.getOriginalText());

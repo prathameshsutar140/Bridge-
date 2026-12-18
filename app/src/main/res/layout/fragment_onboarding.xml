@@ -26,7 +26,8 @@
         app:layout_constraintBottom_toTopOf="@id/layoutOnboardingDots"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnSkipOnboarding" />
+        app:layout_constraintTop_toBottomOf="@id/btnSkipOnboarding"
+        app:layout_constraintWidth_max="600dp" />
 
     <LinearLayout
         android:id="@+id/layoutOnboardingDots"

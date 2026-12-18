@@ -325,81 +325,82 @@
             app:strokeColor="?attr/bridgeAccentViolet" />
 
         <!-- Dual Speaker Bottom Action Controls -->
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="10dp">
 
-            <!-- Speaker A Section -->
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConvSpeakA"
+                style="@style/Widget.BRIDGE.PrimaryButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginEnd="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="13sp"
+                app:icon="@drawable/ic_mic"
+                app:iconSize="18dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnConvTypeA"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@+id/btnConvTypeA"
+                android:layout_width="48dp"
+                android:layout_height="56dp"
                 android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_pill_surface"
+                android:contentDescription="@string/cd_conv_type_a"
+                android:padding="12dp"
+                android:src="@drawable/ic_edit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/guidelineConvCenter"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="?attr/bridgeAccentCyan" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnConvSpeakA"
-                    style="@style/Widget.BRIDGE.PrimaryButton"
-                    android:layout_width="0dp"
-                    android:layout_height="56dp"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textSize="13sp"
-                    app:icon="@drawable/ic_mic"
-                    app:iconSize="18dp" />
-
-                <ImageButton
-                    android:id="@+id/btnConvTypeA"
-                    android:layout_width="48dp"
-                    android:layout_height="56dp"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bg_pill_surface"
-                    android:contentDescription="@string/cd_conv_type_a"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_edit"
-                    app:tint="?attr/bridgeAccentCyan" />
-            </LinearLayout>
-
-            <!-- Speaker B Section -->
-            <LinearLayout
-                android:layout_width="0dp"
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineConvCenter"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConvSpeakB"
+                style="@style/Widget.BRIDGE.PrimaryButton"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
                 android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginEnd="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:backgroundTint="@color/bridge_violet"
+                app:icon="@drawable/ic_mic"
+                app:iconSize="18dp"
+                app:iconTint="@color/white"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnConvTypeB"
+                app:layout_constraintStart_toEndOf="@id/guidelineConvCenter"
+                app:layout_constraintTop_toTopOf="parent" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnConvSpeakB"
-                    style="@style/Widget.BRIDGE.PrimaryButton"
-                    android:layout_width="0dp"
-                    android:layout_height="56dp"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@color/white"
-                    android:textSize="13sp"
-                    app:backgroundTint="@color/bridge_violet"
-                    app:icon="@drawable/ic_mic"
-                    app:iconSize="18dp"
-                    app:iconTint="@color/white" />
+            <ImageButton
+                android:id="@+id/btnConvTypeB"
+                android:layout_width="48dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_pill_surface"
+                android:contentDescription="@string/cd_conv_type_b"
+                android:padding="12dp"
+                android:src="@drawable/ic_edit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="?attr/bridgeAccentViolet" />
 
-                <ImageButton
-                    android:id="@+id/btnConvTypeB"
-                    android:layout_width="48dp"
-                    android:layout_height="56dp"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bg_pill_surface"
-                    android:contentDescription="@string/cd_conv_type_b"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_edit"
-                    app:tint="?attr/bridgeAccentViolet" />
-            </LinearLayout>
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
 </LinearLayout>
